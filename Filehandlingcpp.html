@@ -1,0 +1,859 @@
+<html>
+  <head>
+    VIRTUAL FUNCTIONS PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>Write a C++ program to create a new text file and write some text into it.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include<iomanip>
+using namespace std;
+
+int main(){
+    fstream obj("File1.txt",ios::in| ios::out);
+
+    if(obj){
+obj.put('p');
+obj<<1234567<<"kmdkmdw";
+
+    }
+    else {
+        cout<<"No";
+    }
+    return 0;
+
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Car engine started: Vroom!<br>
+Car engine stopped.<br>
+Motorcycle engine started: Brmm!<Br>
+ Motorcycle engine stopped. <br>
+<br>
+Demonstrating polymorphism:<br>
+Car engine started: Vroom!<br>
+Car engine stopped.<br>
+Motorcycle engine started: Brmm!<br>
+Motorcycle engine stopped.<br>
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>Write a C++ program to open an existing text file and display its contents on the console.</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include <iostream>
+#include <fstream>
+#include<iomanip>
+using namespace std;
+
+int main(){
+    ifstream obj1("File1.txt");
+
+    if(obj1){
+char c;
+ while(!obj1.eof()){
+
+     obj1.get(c);
+     cout<<c;
+ }
+    }
+    else {
+        cout<<"No";
+    }
+    return 0;
+
+}
+</pre><hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  Write a C++ program to count the number of lines in a text file.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include<iostream>
+#include<fstream>
+#include<iomanip>
+using namespace std;
+
+int main(){
+    ifstream f;
+    f.open("File1.txt");
+
+    if(f){
+        string c;
+        int line=0;
+        while(!f.eof()){
+            getline(f,c);
+line++;
+        }
+        cout<<"\nNo. of lines in the file "<<line;
+    }
+return 0;
+}
+
+</pre><hr>
+<b>QUESTION 4:-</b><br>
+<p>
+  Write a C++ program to count the number of words in a text file.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include<iostream>
+#include<fstream>
+#include<iomanip>
+using namespace std;
+
+int main(){
+    ifstream f;
+    f.open("File1.txt");
+
+    if(f){
+        char c;
+    int words;
+        while(f. get(c)){
+           
+words=f.tellg();
+        }
+        cout<<"No. of words in the file is "<<words;
+    }
+return 0;
+}
+</pre><br>
+
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+  Write a C++ program to copy the contents of one text file to another.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include<iostream>
+#include<fstream>
+using namespace std;
+
+int main(){
+    ifstream f("File1.txt");
+ ofstream f2("File2.txt");
+
+ char c;
+
+ if(f2){
+    while(f.get(c)){
+        f2.put(c);
+    }
+    f2.close();
+}
+    ifstream f3("File2.txt");
+    while(f3.get(c)){
+        cout<<c;
+    }
+    }
+ 
+</pre><br>
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+  Write a C++ program to find and replace a specific word in a text file.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include<iostream>
+#include<fstream>
+#include<iomanip>
+ using namespace std;
+
+ int main(){
+    ifstream f("File1.txt");
+    if(f){
+        string c;
+        while(!f.eof()){
+            f.;
+            if(c=="object"){
+                c="1234";
+
+            }
+              cout<<c;
+        }
+    }
+ }
+</pre><br>
+<hr>
+<b>QUESTION 7:-</b><br>
+<p>
+ Write a C++ program to append new data to an existing text file.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include<iostream>
+#include<fstream>
+#include<iomanip>
+
+int main(){
+fstream f("File1.txt",ios::app);
+
+f.put('Q');
+f.put('+');
+f<<987654321;
+
+return 0;
+
+}
+
+</pre><br>
+<hr>
+<b>QUESTION 8:-</b><br>
+<p>
+  Write a C++ program to sort the lines of a text file in alphabetical order.
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <algorithm> // for sort
+using namespace std;
+
+int main() {
+    ifstream infile("File1.txt");  // open input file
+
+    if (!infile) {
+        cout << "File could not be opened!" << endl;
+        return 1;
+    }
+
+    vector<string> lines;
+    string line;
+
+    // Read all lines from the file into the vector
+    while (getline(infile, line)) {
+        lines.push_back(line);
+    }
+
+    infile.close(); // close the input file
+
+    // Sort the lines alphabetically
+    sort(lines.begin(), lines.end());
+
+    // Optionally, write sorted lines back to the file
+    ofstream outfile("File1.txt");
+    if (!outfile) {
+        cout << "Cannot open file for writing!" << endl;
+        return 1;
+    }
+
+    for (const auto& l : lines) {
+        outfile << l << endl;
+    }
+
+    outfile.close();
+
+    cout << "Lines have been sorted alphabetically and saved to File1.txt" << endl;
+
+    return 0;
+}
+</pre>
+<hr>
+<br>
+    <b>QUESTION 9:-</b><br>
+   <p>Write a C++ program to merge multiple text files into a single file.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter the number of files to merge: ";
+    cin >> n;
+    cin.ignore(); // to ignore newline after integer input
+
+    vector<string> filenames(n);
+    cout << "Enter the names of the files (with extension, e.g., File1.txt):\n";
+    for(int i = 0; i < n; i++) {
+        getline(cin, filenames[i]);
+    }
+
+    ofstream outfile("MergedFile.txt"); // output file
+    if (!outfile) {
+        cout << "Cannot create output file!" << endl;
+        return 1;
+    }
+
+    for(int i = 0; i < n; i++) {
+        ifstream infile(filenames[i]);
+        if (!infile) {
+            cout << "Cannot open file: " << filenames[i] << endl;
+            continue; // skip this file
+        }
+
+        string line;
+        while (getline(infile, line)) {
+            outfile << line << endl; // write line to merged file
+        }
+
+        infile.close();
+    }
+
+    outfile.close();
+    cout << "Files have been merged into MergedFile.txt" << endl;
+
+    return 0;
+}
+    </pre> 
+<hr>
+<br>
+    <b>QUESTION 10:-</b><br>
+   <p>Write a C++ program to split a large text file into smaller files of equal size.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <cmath>
+using namespace std;
+
+int main() {
+    string inputFile;
+    int linesPerFile;
+
+    cout << "Enter the name of the input file: ";
+    cin >> inputFile;
+    cout << "Enter the number of lines per split file: ";
+    cin >> linesPerFile;
+
+    ifstream infile(inputFile);
+    if (!infile) {
+        cout << "Cannot open input file!" << endl;
+        return 1;
+    }
+
+    vector<string> lines;
+    string line;
+
+    // Read all lines into a vector
+    while (getline(infile, line)) {
+        lines.push_back(line);
+    }
+    infile.close();
+
+    int totalLines = lines.size();
+    int fileCount = ceil((double)totalLines / linesPerFile);
+
+    int currentLine = 0;
+    for (int i = 1; i <= fileCount; i++) {
+        // Create output file name: Part1.txt, Part2.txt, ...
+        string outFileName = "Part" + to_string(i) + ".txt";
+        ofstream outfile(outFileName);
+        if (!outfile) {
+            cout << "Cannot create file " << outFileName << endl;
+            continue;
+        }
+
+        // Write up to linesPerFile lines
+        for (int j = 0; j < linesPerFile && currentLine < totalLines; j++, currentLine++) {
+            outfile << lines[currentLine] << endl;
+        }
+
+        outfile.close();
+        cout << "Created " << outFileName << " with " 
+             << min(linesPerFile, totalLines - (i-1)*linesPerFile) 
+             << " lines." << endl;
+    }
+
+    cout << "File splitting completed!" << endl;
+    return 0;
+}
+    </pre>
+    
+<hr>
+<br>
+    <b>QUESTION 11:-</b><br>
+   <p>Write a C++ program to search for a specific string in a text file and display its line number(s).</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    string filename, searchStr;
+    cout << "Enter the name of the file: ";
+    cin >> filename;
+    cin.ignore(); // ignore newline
+
+    cout << "Enter the string to search: ";
+    getline(cin, searchStr);
+
+    ifstream infile(filename);
+    if (!infile) {
+        cout << "Cannot open the file!" << endl;
+        return 1;
+    }
+
+    string line;
+    int lineNumber = 0;
+    bool found = false;
+
+    while (getline(infile, line)) {
+        lineNumber++;
+        // Check if the search string exists in the current line
+        if (line.find(searchStr) != string::npos) {
+            cout << "Found on line " << lineNumber << ": " << line << endl;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "String not found in the file." << endl;
+    }
+
+    infile.close();
+    return 0;
+}
+    </pre>
+
+<hr>
+<br>
+    <b>QUESTION 12:-</b><br>
+   <p>Write a C++ program to encrypt the contents of a text file using a simple encryption algorithm.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+// Function to encrypt a single character
+char encryptChar(char ch, int key) {
+    // Encrypt only printable ASCII characters (32 to 126)
+    if (ch >= 32 && ch <= 126) {
+        return (char)(32 + (ch - 32 + key) % 95);
+    }
+    return ch; // leave non-printable characters unchanged
+}
+
+int main() {
+    string inputFile, outputFile;
+    int key;
+
+    cout << "Enter the input file name: ";
+    cin >> inputFile;
+
+    cout << "Enter the output (encrypted) file name: ";
+    cin >> outputFile;
+
+    cout << "Enter the encryption key (number): ";
+    cin >> key;
+
+    ifstream infile(inputFile);
+    if (!infile) {
+        cout << "Cannot open input file!" << endl;
+        return 1;
+    }
+
+    ofstream outfile(outputFile);
+    if (!outfile) {
+        cout << "Cannot create output file!" << endl;
+        return 1;
+    }
+
+    string line;
+    while (getline(infile, line)) {
+        for (char ch : line) {
+            outfile << encryptChar(ch, key);
+        }
+        outfile << endl; // preserve line breaks
+    }
+
+    infile.close();
+    outfile.close();
+
+    cout << "File has been encrypted successfully!" << endl;
+    return 0;
+}
+    </pre>
+<hr>
+<br>
+    <b>QUESTION 13:-</b><br>
+   <p>Write a C++ program to decrypt the contents of a text file encrypted using the above algorithm.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+// Function to decrypt a single character
+char decryptChar(char ch, int key) {
+    // Decrypt only printable ASCII characters (32 to 126)
+    if (ch >= 32 && ch <= 126) {
+        return (char)(32 + (ch - 32 - key + 95) % 95);
+    }
+    return ch; // leave non-printable characters unchanged
+}
+
+int main() {
+    string inputFile, outputFile;
+    int key;
+
+    cout << "Enter the encrypted file name: ";
+    cin >> inputFile;
+
+    cout << "Enter the output (decrypted) file name: ";
+    cin >> outputFile;
+
+    cout << "Enter the encryption key (number used for encryption): ";
+    cin >> key;
+
+    ifstream infile(inputFile);
+    if (!infile) {
+        cout << "Cannot open input file!" << endl;
+        return 1;
+    }
+
+    ofstream outfile(outputFile);
+    if (!outfile) {
+        cout << "Cannot create output file!" << endl;
+        return 1;
+    }
+
+    string line;
+    while (getline(infile, line)) {
+        for (char ch : line) {
+            outfile << decryptChar(ch, key);
+        }
+        outfile << endl; // preserve line breaks
+    }
+
+    infile.close();
+    outfile.close();
+
+    cout << "File has been decrypted successfully!" << endl;
+    return 0;
+}
+    </pre>
+<hr>
+<br>
+    <b>QUESTION 14:-</b><br>
+   <p>Write a C++ program to read a CSV file and display its contents in tabular form.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    string filename;
+    cout << "Enter CSV file name: ";
+    cin >> filename;
+
+    ifstream infile(filename);
+    if (!infile) {
+        cout << "Cannot open file!" << endl;
+        return 1;
+    }
+
+    string line;
+    vector<vector<string>> table;
+
+    // Read the CSV file line by line
+    while (getline(infile, line)) {
+        vector<string> row;
+        string cell;
+        stringstream ss(line);
+
+        // Split line by comma
+        while (getline(ss, cell, ',')) {
+            row.push_back(cell);
+        }
+        table.push_back(row);
+    }
+    infile.close();
+
+    // Determine column widths
+    vector<size_t> colWidths;
+    for (const auto& row : table) {
+        for (size_t i = 0; i < row.size(); i++) {
+            if (colWidths.size() <= i) colWidths.push_back(0);
+            if (row[i].length() > colWidths[i]) colWidths[i] = row[i].length();
+        }
+    }
+
+    // Display the table
+    for (const auto& row : table) {
+        for (size_t i = 0; i < row.size(); i++) {
+            cout << left << setw(colWidths[i] + 2) << row[i];
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+    </pre>    
+<hr>
+<br>
+    <b>QUESTION 15:-</b><br>
+   <p>Write a C++ program to calculate the average of numbers stored in a file.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    string filename;
+    cout << "Enter the file name containing numbers: ";
+    cin >> filename;
+
+    ifstream infile(filename);
+    if (!infile) {
+        cout << "Cannot open file!" << endl;
+        return 1;
+    }
+
+    double num, sum = 0;
+    int count = 0;
+
+    // Read numbers from file
+    while (infile >> num) {
+        sum += num;
+        count++;
+    }
+
+    infile.close();
+
+    if (count == 0) {
+        cout << "No numbers found in the file." << endl;
+        return 1;
+    }
+
+    double average = sum / count;
+    cout << "Average of numbers in the file: " << average << endl;
+
+    return 0;
+}
+    </pre>
+    
+<hr>
+<br>
+    <b>QUESTION 16:-</b><br>
+   <p>Write a C++ program to store the information of 10 Students having rollno,name,marks,mobileno properties, get() and set() member functions as binary file with following options 1. Insert Record 2. Delete Record 3. Update Record (based on rollno) 4. Search Record (based on rollno) 5. Clone the file 6. Exit.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <iostream>
+#include <fstream>
+#include <cstring>
+using namespace std;
+
+class Student {
+private:
+    int rollno;
+    char name[50];
+    float marks;
+    char mobileno[15];
+
+public:
+    void get() {
+        cout << "Enter Roll No: ";
+        cin >> rollno;
+        cin.ignore(); // ignore newline
+        cout << "Enter Name: ";
+        cin.getline(name, 50);
+        cout << "Enter Marks: ";
+        cin >> marks;
+        cin.ignore();
+        cout << "Enter Mobile No: ";
+        cin.getline(mobileno, 15);
+    }
+
+    void set(int r, const char* n, float m, const char* mob) {
+        rollno = r;
+        strcpy(name, n);
+        marks = m;
+        strcpy(mobileno, mob);
+    }
+
+    void show() const {
+        cout << "Roll No: " << rollno
+             << ", Name: " << name
+             << ", Marks: " << marks
+             << ", Mobile: " << mobileno << endl;
+    }
+
+    int getRollNo() const { return rollno; }
+};
+
+// Insert a new record
+void insertRecord() {
+    Student s;
+    s.get();
+    ofstream outfile("students.dat", ios::binary | ios::app);
+    outfile.write((char*)&s, sizeof(Student));
+    outfile.close();
+    cout << "Record inserted successfully.\n";
+}
+
+// Display all records
+void displayRecords() {
+    Student s;
+    ifstream infile("students.dat", ios::binary);
+    if (!infile) {
+        cout << "No records found.\n";
+        return;
+    }
+
+    while (infile.read((char*)&s, sizeof(Student))) {
+        s.show();
+    }
+    infile.close();
+}
+
+// Delete a record based on rollno
+void deleteRecord(int roll) {
+    Student s;
+    ifstream infile("students.dat", ios::binary);
+    ofstream temp("temp.dat", ios::binary);
+
+    bool found = false;
+    while (infile.read((char*)&s, sizeof(Student))) {
+        if (s.getRollNo() != roll) {
+            temp.write((char*)&s, sizeof(Student));
+        } else {
+            found = true;
+        }
+    }
+
+    infile.close();
+    temp.close();
+
+    remove("students.dat");
+    rename("temp.dat", "students.dat");
+
+    if (found) cout << "Record deleted successfully.\n";
+    else cout << "Record not found.\n";
+}
+
+// Update a record based on rollno
+void updateRecord(int roll) {
+    fstream file("students.dat", ios::binary | ios::in | ios::out);
+    if (!file) {
+        cout << "No records found.\n";
+        return;
+    }
+
+    Student s;
+    bool found = false;
+    while (file.read((char*)&s, sizeof(Student))) {
+        if (s.getRollNo() == roll) {
+            cout << "Enter new details:\n";
+            s.get();
+            file.seekp(-sizeof(Student), ios::cur);
+            file.write((char*)&s, sizeof(Student));
+            found = true;
+            break;
+        }
+    }
+
+    file.close();
+
+    if (found) cout << "Record updated successfully.\n";
+    else cout << "Record not found.\n";
+}
+
+// Search a record based on rollno
+void searchRecord(int roll) {
+    Student s;
+    ifstream infile("students.dat", ios::binary);
+    if (!infile) {
+        cout << "No records found.\n";
+        return;
+    }
+
+    bool found = false;
+    while (infile.read((char*)&s, sizeof(Student))) {
+        if (s.getRollNo() == roll) {
+            cout << "Record found:\n";
+            s.show();
+            found = true;
+            break;
+        }
+    }
+
+    infile.close();
+
+    if (!found) cout << "Record not found.\n";
+}
+
+// Clone the file
+void cloneFile() {
+    ifstream src("students.dat", ios::binary);
+    ofstream dest("students_clone.dat", ios::binary);
+
+    if (!src) {
+        cout << "No records to clone.\n";
+        return;
+    }
+
+    dest << src.rdbuf();
+    src.close();
+    dest.close();
+    cout << "File cloned successfully as 'students_clone.dat'.\n";
+}
+
+// Main menu
+int main() {
+    int choice, roll;
+    do {
+        cout << "\n--- Student Database Menu ---\n";
+        cout << "1. Insert Record\n";
+        cout << "2. Delete Record\n";
+        cout << "3. Update Record\n";
+        cout << "4. Search Record\n";
+        cout << "5. Clone the file\n";
+        cout << "6. Display all Records\n";
+        cout << "7. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: insertRecord(); break;
+            case 2:
+                cout << "Enter roll number to delete: ";
+                cin >> roll;
+                deleteRecord(roll);
+                break;
+            case 3:
+                cout << "Enter roll number to update: ";
+                cin >> roll;
+                updateRecord(roll);
+                break;
+            case 4:
+                cout << "Enter roll number to search: ";
+                cin >> roll;
+                searchRecord(roll);
+                break;
+            case 5: cloneFile(); break;
+            case 6: displayRecords(); break;
+            case 7: cout << "Exiting program.\n"; break;
+            default: cout << "Invalid choice. Try again.\n";
+        }
+    } while (choice != 7);
+
+    return 0;
+}
+    </pre>
+<hr>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+<html>
+  <head>
+    FUNCTIONS PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>Write a C++ method to find the smallest number among three numbers.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+      #include < iostream >
+using namespace std;
+int findSmallest(int a, int b, int c) {
+    int smallest = a;
+
+    if (b < smallest)
+        smallest = b;
+
+    if (c < smallest)
+        smallest = c;
+
+    return smallest;
+}
+
+int main() {
+    int x, y, z;
+
+    cout << "Enter three numbers: ";
+    cin >> x >> y >> z;
+
+    cout << "Smallest number is: " << findSmallest(x, y, z);
+
+    return 0;<br>
+}<br>
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter three numbers: 5 2 9<br>
+Smallest number is: 2<br>
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>Write a C++ method to compute the average of three numbers.</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+float findAverage(float a, float b, float c) {
+    float avg;
+    avg = (a + b + c) / 3;
+    return avg;
+}
+
+int main() {
+    float num1, num2, num3;
+
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    float result = findAverage(num1, num2, num3);
+
+    cout << "Average = " << result;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter three numbers: 10 20 30<br>
+Average = 20<br><hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  Write a C++ method to display the middle character of a string.
+</p><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to display middle character
+void displayMiddleChar(string str) {
+    int length = str.length();
+    
+    if(length == 0) {
+        cout << "The string is empty." << endl;
+        return;
+    }
+
+    int midIndex = length / 2;
+
+    if(length % 2 == 0) {
+        // Even length - display two middle characters
+        cout << "Middle characters: " << str[midIndex - 1] << str[midIndex] << endl;
+    } else {
+        // Odd length - display single middle character
+        cout << "Middle character: " << str[midIndex] << endl;
+    }
+}
+
+int main() {
+    string input;
+    cout << "Enter a string: ";
+    getline(cin, input);
+
+    displayMiddleChar(input);
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-<br></b>
+Enter a string: hello<br>
+Middle character: l<br>
+<hr>
+<b>QUESTION 4:-</b><br>
+<p>
+  Write a C++ method to find all twin prime numbers less than 100.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+bool isPrime(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i <= n / 2; i++) {
+        if (n % i == 0)
+            return false;
+    }
+    return true;
+}
+void findTwinPrimes() {
+    cout << "Twin prime numbers less than 100:\n";
+    
+    for (int i = 2; i < 100; i++) {
+        if (isPrime(i) && isPrime(i + 2)) {
+            cout << "(" << i << ", " << i + 2 << ")\n";
+        }
+    }
+}
+
+int main() {
+    findTwinPrimes();
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Twin prime numbers less than 100:<br>
+(3, 5)<br>
+(5, 7)<br>
+(11, 13)<br>
+(17, 19)<br>
+(29, 31)<br>
+(41, 43)<br>
+(59, 61)<br>
+(71, 73)<br>
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+  Write a C++ method to count the number of digits in an integer with the value 2. The integer may be assumed to be non-negative.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <iostream>
+using namespace std;
+
+// Function to count digits of a non-negative integer
+int countDigits(int n) {
+    if (n == 0) return 1; // special case for 0
+
+    int count = 0;
+    while (n > 0) {
+        n /= 10; // remove the last digit
+        count++;
+    }
+    return count;
+}
+
+int main() {
+    int num = 2; // given integer
+    cout << "The number is: " << num << endl;
+
+    int digits = countDigits(num);
+    cout << "Number of digits: " << digits << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+The number is: 2<br>
+Number of digits: 1<br>
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+  Write a C++ method that accepts three integers and checks whether they are consecutive or not. Returns true or false.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to check if three numbers are consecutive
+int areConsecutive(int a, int b, int c) {
+    // Find the smallest number
+    int smallest = a;
+    if(b < smallest) smallest = b;
+    if(c < smallest) smallest = c;
+
+    // Check if other numbers follow consecutively
+    if((a == smallest || a == smallest + 1 || a == smallest + 2) &&
+       (b == smallest || b == smallest + 1 || b == smallest + 2) &&
+       (c == smallest || c == smallest + 1 || c == smallest + 2)) {
+        return 1; // true
+    } else {
+        return 0; // false
+    }
+}
+
+int main() {
+    int num1, num2, num3;
+    cout << "Enter three integers: ";
+    cin >> num1 >> num2 >> num3;
+
+    if(areConsecutive(num1, num2, num3) == 1)
+        cout << "The numbers are consecutive." << endl;
+    else
+        cout << "The numbers are not consecutive." << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Input:<br>
+5 6 7<br>
+Output:<br>
+Numbers are consecutive<br><hr>
+<b>QUESTION 7:-</b><br>
+<p>
+  Write a C++ method that checks whether all the characters in a given string are vowels (a,e,i,o,u) or not. Return true if each character in the string is a vowel, otherwise return false.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to check if a character is a vowel
+int isVowel(char ch) {
+    ch = tolower(ch); // convert to lowercase
+    if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+        return 1; // true
+    else
+        return 0; // false
+}
+
+// Function to check if all characters in a string are vowels
+int allVowels(string str) {
+    for(int i = 0; i < str.length(); i++) {
+        if(!isVowel(str[i]))
+            return 0; // false if any character is not a vowel
+    }
+    return 1; // all are vowels
+}
+
+int main() {
+    string input;
+    cout << "Enter a string: ";
+    cin >> input;
+
+    if(allVowels(input) == 1)
+        cout << "All characters are vowels." << endl;
+    else
+        cout << "Not all characters are vowels." << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a string: aeiob
+Not all characters are vowels.
+<hr>
+  </body>
+</html>

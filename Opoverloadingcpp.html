@@ -1,0 +1,414 @@
+<html>
+  <head>
+    OPERATOR OVERLOADING PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>Define a class Complex to represent complex numbers. Overload the + operator to add two complex numbers.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+#include < iostream >
+using namespace std;
+
+class Complex {
+private:
+    float real, imag;
+
+public:
+    // Constructor
+    Complex(float r =0 , float i=0 ) {
+        real = r;
+        imag = i;
+    }
+
+    // Operator overloading for +
+    Complex operator + (Complex c) {
+        Complex temp;
+        temp.real = real + c.real;
+        temp.imag = imag + c.imag;
+        return temp;
+    }
+
+    // Function to display result
+    void display() {
+        cout << real << " + " << imag << "i" << endl;
+    }
+};
+
+int main() {
+    Complex c1(2, 9), c2(5, 5), c3;
+
+    c3 = c1 + c2;  // using overloaded + operator
+
+    cout << "Sum of complex numbers: ";
+    c3.display();
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Sum of complex numbers: 7 + 14i
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>Create a class Fraction to represent fractions. Overload the + operator to add two fractions./p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ 
+
+#include< iostream >
+using namespace std;
+
+class Fraction{
+    float num;         
+    float den;         
+public:
+    Fraction(float n=0, float d=1 ){
+        num=n;
+        den=d;
+    }
+    Fraction operator +(Fraction  &obj){
+        Fraction temp;
+        temp.num = num*obj.den + obj.num*den;
+        temp.den = den*obj.den;
+
+        return temp;
+    }
+
+    void display(){
+        cout<<num<<"/"<<den<<endl;
+    }
+};
+
+
+int main(){
+    Fraction f1(2,6), f2(7,5),f3;
+    f3=f1+f2;
+
+    cout<<"Addtion of Both Fraction numbers are ";
+    f3.display();
+
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Addtion of Both Fraction numbers are 52/30
+<hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  Define a class Matrix to represent matrices. Overload the * operator to multiply two matrices.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <iostream>
+using namespace std;
+
+class Matrix {
+    int row;
+    int colm;
+    int arr[10][10];
+
+public:
+    void input() {
+        cout << "Enter rows: ";
+        cin >> row;
+        cout << "Enter columns: ";
+        cin >> colm;
+
+        cout << "Enter elements:\n";
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < colm; j++) {
+                cin >> arr[i][j];
+            }
+        }
+    }
+
+    Matrix operator*(Matrix obj) {
+        Matrix result;
+        result.row = row;
+        result.colm = obj.colm;
+
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < obj.colm; j++) {
+                result.arr[i][j] = 0;
+                for (int k = 0; k < colm; k++) {
+                    result.arr[i][j] += arr[i][k] * obj.arr[k][j];
+                }
+            }
+        }
+        return result;
+    }
+
+    void display() {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < colm; j++) {
+                cout << arr[i][j] << " ";
+            }
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    Matrix obj1, obj2, obj3;
+
+    cout << "Matrix 1:\n";
+    obj1.input();
+
+    cout << "Matrix 2:\n";
+    obj2.input();
+
+    obj3 = obj1 * obj2;
+
+    cout << "Result of multiplication:\n";
+    obj3.display();
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Matrix 1:<br>
+Enter rows: 2<br>
+Enter columns: 2<br>
+Enter elements:<br>
+1 2<br>
+3 4<br>
+
+Matrix 2:<br>
+Enter rows: 2<br>
+Enter columns: 2<br>
+Enter elements:<br>
+5 6<br>
+7 8<br>
+<br>
+Result of multiplication:<br>
+19 22<br>
+43 50<br>
+
+<hr>
+<b>QUESTION 4:-</b><br>
+<p>
+  Implement a class String to represent strings. Overload the + operator to concatenate two strings.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+//Implement a class String to represent strings. Overload the + operator to concatenate two strings.
+
+#include<iostream>
+#include<cstring>
+using  namespace std;
+
+class String {
+    char str[100];
+    
+
+    public:
+    String (){}
+    String (char s[]){
+        strcpy(str,s);
+    }
+    String operator +(String &obj){
+        String concat;
+       strcpy(concat.str,str);
+       strcat(concat.str,obj.str);
+        return concat;
+    }
+    void display(){
+        cout<<str<<endl;
+    }
+};
+
+int main(){
+    String obj3;
+    String obj1("Abhijit \0");
+    String obj2("Singh \0");
+    obj3=obj1+obj2;
+    cout<<"Concated string is: ";
+    obj3.display();
+
+
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Concated string is: Abhijit singh
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+  Define a class Date to represent dates. Overload the < operator to compare two dates.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include<iostream>
+using namespace std;
+
+class Date {
+    int date, month, year;
+
+public:
+    Date(int d, int m, int y) {
+        date = d;
+        month = m;
+        year = y;
+    }
+
+    bool operator<(const Date &obj) {
+        if (year < obj.year)
+            return true;
+        else if (year == obj.year && month < obj.month)
+            return true;
+        else if (year == obj.year && month == obj.month && date < obj.date)
+            return true;
+        else
+            return false;
+    }
+};
+
+int main() {
+    Date obj1(23, 4, 2004);
+    Date obj2(25, 3, 2004);
+
+    if (obj1 < obj2)
+        cout << "Yes 1st Date is Smaller than the 2nd one\n";
+    else
+        cout << "No 1st Date is not Smaller than the 2nd one\n";
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+No 1st Date is not Smaller than the 2nd one
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+  Implement a class Money to represent money. Overload the + operator to add two amounts of money.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  //Implement a class Money to represent money. Overload the + operator to add two amounts of money.
+
+#include<iostream>
+using namespace std;
+
+class Money{
+    int ruppes;
+    int paise;
+
+    public:
+    Money (){}
+    Money(int rp, int ps){
+        ruppes=rp;
+        paise=ps;
+    }
+
+   Money operator +(Money &obj){
+        Money res;
+        res.ruppes=ruppes+obj.ruppes;
+        res.paise=paise+obj.paise;
+        if(res.paise>=100){
+            res.ruppes += res.paise/100;
+            res.paise = res.paise%100;
+        }
+        return res;
+    }
+
+    void display(){
+        cout<<"Total Money is : "<<ruppes<<"."<<paise;
+    }
+};
+
+
+int main(){
+    Money obj1(2648,88);
+    Money obj2(3777,98);
+    Money obj3;
+    obj3=obj1+obj2;
+    obj3.display();
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Total Money is : 6426.86
+<hr>
+<b>QUESTION 7:-</b><br>
+<p>
+ Create a class Rectangle to represent rectangles. Overload the == operator to check if two rectangles are equal.
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  //Create a class Rectangle to represent rectangles. Overload the == operator to check if two rectangles are equal.
+
+#include<iostream>
+using namespace std;
+
+class Rectangle{
+    int length;
+    int width;
+
+    public:
+    Rectangle(){}
+    Rectangle (int l, int w){
+        length=l;
+        width=w;
+    }
+
+    void operator ==(Rectangle &obj){
+if(length==obj.length && width==obj.width){
+    cout<<"Yes Both Rectangles are Equal.."<<endl;
+
+}
+else{
+    cout<<"No Rectangles are not Equal...."<<endl;
+}
+    }
+};
+
+int main(){
+    Rectangle obj1(22,99);
+    Rectangle obj2(22,89);
+    obj1==obj2;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+No Rectangles are not Equal....
+<hr>
+<b>QUESTION 8:-</b><br>
+<p>
+  Define a class Time to represent time. Overload the << operator to display the time in HH:MM format.
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  //Define a class Time to represent time. Overload the << operator to display the time in HH:MM format.
+
+#include<iostream>
+using namespace std;
+
+class Time{
+    int hour;
+    int minute;
+
+    public:
+    Time(int h, int m){
+        hour=h;
+        minute=m;
+    }
+
+    friend ostream& operator<<(ostream& out, Time t) {
+        if (t.hour < 10) out << "0";
+        out << t.hour << ":";
+
+        if (t.minute < 10) out << "0";
+        out << t.minute;
+
+        return out;
+    }
+};
+
+int main() {
+    Time t1(12,34);
+    cout << t1;
+}
+
+</pre>
+<b>OUTPUT:-</b><br>
+12:34
+<hr>
+  </body>
+</html>

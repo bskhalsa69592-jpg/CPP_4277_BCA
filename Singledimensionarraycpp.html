@@ -1,0 +1,1936 @@
+<html>
+  <head>
+    SINGLE DIMENSION ARRAY PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>Program to copy all elements of one array into another array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr1[n], arr2[n];
+
+    cout << "Enter elements of first array:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr1[i];
+    }
+
+    
+    for (int i = 0; i < n; i++) {
+        arr2[i] = arr1[i];
+    }
+
+    cout << "Elements of second array after copying:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr2[i] << " ";
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements of first array:<br>
+1 2 3 4 5<br>
+Elements of second array after copying:<br>
+1 2 3 4 5<br>
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>Program to find the frequency of each element in the array</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n], visited[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        visited[i] = 0;   // mark all as not visited
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (visited[i] == 1)
+            continue;
+
+        int count = 1;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                count++;
+                visited[j] = 1;  // mark duplicate as visited
+            }
+        }
+
+        cout << arr[i] << " occurs " << count << " times\n";
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 6<br>
+Enter elements:<br>
+1 2 2 3 1 2<br>
+1 occurs 2 times<br>
+2 occurs 3 times<br>
+3 occurs 1 times<br>
+<hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  Program to left rotate the elements of an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    int first = arr[0];
+    for (int i = 0; i < n - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+    arr[n - 1] = first;
+
+    cout << "Array after left rotation:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+1 2 3 4 5<br>
+Array after left rotation:<br>
+2 3 4 5 1<br>
+<hr>
+<b>QUESTION 4:-</b><br>
+<p>
+ Program to print the duplicate elements of an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+    bool visited[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        visited[i] = false;
+    }
+
+    cout << "Duplicate elements are:\n";
+
+    for (int i = 0; i < n; i++) {
+        if (visited[i])
+            continue;
+
+        bool isDuplicate = false;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                isDuplicate = true;
+                visited[j] = true;
+            }
+        }
+
+        if (isDuplicate) {
+            cout << arr[i] << " ";
+        }
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter number of elements: 7<br>
+Enter elements:<br>
+1 2 3 2 4 1 5<br>
+Duplicate elements are:<br>
+1 2<br>
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+  Program to print the elements of an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Elements of the array are:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+Elements of the array are:<br>
+10 20 30 40 50<br>
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+  Program to print the elements of an array in reverse order
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Elements in reverse order:\n";
+    for (int i = n - 1; i >= 0; i--) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+1 2 3 4 5<br>
+Elements in reverse order:<br>
+5 4 3 2 1<br>
+<hr>
+<b>QUESTION 7:-</b><br>
+<p>
+ Program to print the elements of an array present on even position
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Elements at even positions are:\n";
+    for (int i = 1; i < n; i += 2) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 6<br>
+Enter elements:<br>
+10 20 30 40 50 60<br>
+Elements at even positions are:<br>
+20 40 60<br>
+<hr>
+<b>QUESTION 8:-</b><br>
+<p>
+  Program to print the elements of an array present on odd position
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 6<br>
+Enter elements:<br>
+10 20 30 40 50 60<br>
+Elements at odd positions are:<br>
+10 30 50<br>
+<hr>
+<br>
+    <b>QUESTION 9:-</b><br>
+   <p>Program to print the largest element in an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    int max = arr[0];
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+10 45 23 89 67<br>
+Largest element is: 89<br>
+<hr>
+<br>
+    <b>QUESTION 10:-</b><br>
+   <p>Program to print the smallest element in an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    int min = arr[0];
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < min) {
+            min = arr[i];
+        }
+    }
+
+    cout << "Smallest element is: " << min;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+10 45 23 5 67<br>
+Smallest element is: 5<br>
+<hr>
+<br>
+    <b>QUESTION 11:-</b><br>
+   <p>Program to print the number of elements present in an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Number of elements in the array is: " << n;
+
+    return 0;
+}   
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 4<br>
+Enter elements:<br>
+10 20 30 40<br>
+Number of elements in the array is: 4<br>
+<hr>
+<br>
+    <b>QUESTION 12:-</b><br>
+   <p>Program to print the sum of all the items of the array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+    int sum = 0;
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        sum += arr[i];   // add each element to sum
+    }
+
+    cout << "Sum of all elements is:
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+1 2 3 4 5<br>
+Sum of all elements is: 15<br>
+<hr>
+  <br>
+    <b>QUESTION 13:-</b><br>
+   <p>Program to right rotate the elements of an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    int last = arr[n - 1];
+    for (int i = n - 1; i > 0; i--) {
+        arr[i] = arr[i - 1];
+    }
+    arr[0] = last;
+
+    cout << "Array after right rotation:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+1 2 3 4 5<br>
+Array after right rotation:<br>
+5 1 2 3 4<br>
+<hr>
+<b>QUESTION 14:-</b><br>
+<p>Program to sort the elements of an array in ascending order</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // Swap
+                int temp = arr[j];
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+5 2 8 1 3<br>
+Array in ascending order:<br>
+1 2 3 5 8<br>
+<hr>
+<b>QUESTION 15:-</b><br>
+<p>
+  Program to sort the elements of an array in descending order
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                // Swap
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Array in descending order:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+5 2 8 1 3<br>
+Array in descending order:<br>
+8 5 3 2 1<br>
+<hr>
+<b>QUESTION 16:-</b><br>
+<p>
+ Program to Find 3rd Largest Number in an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 3) {
+        cout << "Array must have at least 3 elements.";
+        return 0;
+    }
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "3rd largest element is: " << arr[2];
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter number of elements: 6<br>
+Enter elements:<br>
+10 45 23 89 67 12<br>
+3rd largest element is: 45<br>
+<hr>
+<b>QUESTION 17:-</b><br>
+<p>
+  Program to Find 2nd Largest Number in an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 2) {
+        cout << "Array must have at least 2 elements.";
+        return 0;
+    }
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "2nd largest element is: " << arr[1];
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 50 30 20 40<br>
+2nd largest element is: 40<br>
+<hr>
+<b>QUESTION 18:-</b><br>
+<p>
+  Program to Find Largest Number in an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int max = arr[0];  // assume first element is largest
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+
+    cout << "Largest element is: " << max;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 25 67 12 45<br>
+Largest element is: 67<br>
+<hr>
+<b>QUESTION 19:-</b><br>
+<p>
+ C++ Program Find 2nd Smallest Number in an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 2) {
+        cout << "Array must have at least 2 elements.";
+        return 0;
+    }
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "2nd smallest element is: " << arr[1];
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+8 3 1 6 2<<br>
+2nd smallest element is: 2<br>
+<hr>
+<b>QUESTION 20:-</b><br>
+<p>
+  Program to Find Smallest Number in an array
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int min = arr[0];  
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < min) {
+            min = arr[i];
+        }
+    }
+
+    cout << "Smallest element is: " << min;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+12 5 8 3 10<br>
+Smallest element is: 3<br>
+<hr>
+<br>
+    <b>QUESTION 21:-</b><br>
+   <p>Program to Remove Duplicate Element in an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                
+                for (int k = j; k < n - 1; k++) {
+                    arr[k] = arr[k + 1];
+                }
+                n--;  
+                j--;  
+            }
+        }
+    }
+
+    cout << "Array after removing duplicates:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 7<br>
+Enter elements:<br>
+1 2 2 3 4 1 5<br>
+Array after removing duplicates:<br>
+1 2 3 4 5<br>
+<hr>
+<br>
+    <b>QUESTION 22:-</b><br>
+   <p>Program to Print Odd and Even Numbers from an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Even numbers are:\n";
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 == 0) {
+            cout << arr[i] << " ";
+        }
+    }
+
+    cout << "\nOdd numbers are:\n";
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 != 0) {
+            cout << arr[i] << " ";
+        }
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 6<br>
+Enter elements:<br>
+1 2 3 4 5 6<br>
+Even numbers are:<br>
+2 4 6<br>
+Odd numbers are:<br>
+1 3 5<br>
+<hr>
+<br>
+    <b>QUESTION 23:-</b><br>
+   <p>Write a C++ program to swap the first and last elements of an array and create a new array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 1) {
+        cout << "Array must have at least 1 element.";
+        return 0;
+    }
+
+    int arr[n], newArr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    
+    for (int i = 0; i < n; i++) {
+        newArr[i] = arr[i];
+    }
+
+    
+    int temp = newArr[0];
+    newArr[0] = newArr[n - 1];
+    newArr[n - 1] = temp;
+
+    cout << "New array after swapping first and last elements:\n";
+    for (int i = 0; i < n; i++) {
+        cout << newArr[i] << " ";
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+New array after swapping first and last elements:<br>
+50 20 30 40 10<br>
+<hr>
+<br>
+    <b>QUESTION 24:-</b><br>
+   <p>Write a C++ program to count the number of even and odd elements in a given array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+    int evenCount = 0, oddCount = 0;
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 == 0) {
+            evenCount++;
+        } else {
+            oddCount++;
+        }
+    }
+
+    cout << "Number of even elements: " << evenCount << endl;
+    cout << "Number of odd elements: " << oddCount;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 6<br>
+Enter elements:<br>
+1 2 3 4 5 6<br>
+Number of even elements: 3<br>
+Number of odd elements: 3<br>
+<hr>
+  <br>
+    <b>QUESTION 25:-</b><br>
+   <p>Write a C++ program to sum values of an array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    for (int i = 0; i < n; i++) {
+        sum += arr[i];
+    }
+
+    cout << "Sum of array elements is: " << sum;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 4<br>
+Enter elements:<br>
+5 10 15 20<br>
+Sum of array elements is: 50<br>
+<hr>
+<b>QUESTION 26:-</b><br>
+<p>Write a C++ program to find the index of an array element</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int n, key;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    
+    int index = -1;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == key) {
+            index = i;
+            break;
+        }
+    }
+
+    if (index != -1)
+        cout << "Element found at index: " << index;
+    else
+        cout << "Element not found in the array.";
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+Enter element to search: 30<br>
+Element found at index: 2<br>
+<hr>
+<b>QUESTION 27:-</b><br>
+<p>
+  Write a C++ program to calculate the average value of array elements
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    float sum = 0, average;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        sum += arr[i];
+    }
+
+    average = sum / n;
+
+    cout << "Average of array elements is: " << average;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+Average of array elements is: 30<br>
+<hr>
+<b>QUESTION 28:-</b><br>
+<p>
+ Write a C++ program to test if an array contains a specific value
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int n, key;
+    bool found = false;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter value to search: ";
+    cin >> key;
+
+    
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == key) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found)
+        cout << "Element found in the array.";
+    else
+        cout << "Element not found in the array.";
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+Enter value to search: 30<br>
+Element found in the array.<br>
+<hr>
+<b>QUESTION 29:-</b><br>
+<p>
+  Write a C++ program to find the maximum and minimum value of an array
+</p><br>
+<b>ANSWER:-</b><br>
+
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int max = arr[0];
+    int min = arr[0];
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+        if (arr[i] < min) {
+            min = arr[i];
+        }
+    }
+
+    cout << "Maximum element is: " << max << endl;
+    cout << "Minimum element is: " << min;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+12 45 7 89 23<br>
+Maximum element is: 89<br>
+Minimum element is: 7<br>
+<hr>
+<b>QUESTION 30:-</b><br>
+<p>
+  Write a C++ program to insert an element (specific position) into an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n, pos, value;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[100]; 
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter position to insert (1 to " << n + 1 << "): ";
+    cin >> pos;
+
+    cout << "Enter value to insert: ";
+    cin >> value;
+
+    
+    for (int i = n; i >= pos; i--) {
+        arr[i] = arr[i - 1];
+    }
+
+    arr[pos - 1] = value; 
+    n++;
+
+    cout << "Array after insertion:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+Enter position to insert (1 to 6): 3<br>
+Enter value to insert: 25<br>
+Array after insertion:<br>
+10 20 25 30 40 50<br>
+<hr>
+<b>QUESTION 31:-</b><br>
+<p>
+ Write a C++ program to reverse an array of integer values
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    
+    for (int i = 0; i < n / 2; i++) {
+        int temp = arr[i];
+        arr[i] = arr[n - i - 1];
+        arr[n - i - 1] = temp;
+    }
+
+    cout << "Array after reversing:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+1 2 3 4 5<br>
+Array after reversing:<br>
+5 4 3 2 1<br>
+<hr>
+<b>QUESTION 32:-</b><br>
+<p>
+  Write a C++ program to find the common elements between two arrays
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n1, n2;
+
+    cout << "Enter number of elements in first array: ";
+    cin >> n1;
+
+    int arr1[n1];
+    cout << "Enter elements of first array:\n";
+    for (int i = 0; i < n1; i++) {
+        cin >> arr1[i];
+    }
+
+    cout << "Enter number of elements in second array: ";
+    cin >> n2;
+
+    int arr2[n2];
+    cout << "Enter elements of second array:\n";
+    for (int i = 0; i < n2; i++) {
+        cin >> arr2[i];
+    }
+
+    cout << "Common elements are:\n";
+
+    for (int i = 0; i < n1; i++) {
+        for (int j = 0; j < n2; j++) {
+            if (arr1[i] == arr2[j]) {
+                cout << arr1[i] << " ";
+                break; 
+            }
+        }
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements in first array: 5<br>
+Enter elements of first array:<br>
+1 2 3 4 5<br>
+Enter number of elements in second array: 4<br>
+Enter elements of second array:<br>
+3 4 6 7<br>
+Common elements are:<br>
+3 4<br>
+<hr>
+<br>
+    <b>QUESTION 33:-</b><br>
+   <p>Write a C++ program to find the duplicate values of an array of integer values</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+    bool visited[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        visited[i] = false;
+    }
+
+    cout << "Duplicate elements are:\n";
+
+    for (int i = 0; i < n; i++) {
+        if (visited[i])
+            continue;
+
+        bool isDuplicate = false;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                isDuplicate = true;
+                visited[j] = true;
+            }
+        }
+
+        if (isDuplicate) {
+            cout << arr[i] << " ";
+        }
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 7<br>
+Enter elements:<br>
+1 2 3 2 4 1 5<br>
+Duplicate elements are:<br>
+1 2<br>
+<hr>
+<br>
+    <b>QUESTION 34:-</b><br>
+   <p>Write a C++ program to find second largest number from the array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 2) {
+        cout << "Array must have at least 2 elements.";
+        return 0;
+    }
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int largest = arr[0];
+    int second = -1;  
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > largest) {
+            second = largest;
+            largest = arr[i];
+        } else if (arr[i] > second && arr[i] != largest) {
+            second = arr[i];
+        }
+    }
+
+    if (second == -1)
+        cout << "No second largest element.";
+    else
+        cout << "Second largest element is: " << second;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+10 50 30 20 40<br>
+Second largest element is: 40<br>
+<hr>
+<br>
+    <b>QUESTION 35:-</b><br>
+   <p>Write a C++ program to find second lowest number from the array</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 2) {
+        cout << "Array must have at least 2 elements.";
+        return 0;
+    }
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int smallest = arr[0];
+    int second = INT_MAX;
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < smallest) {
+            smallest = arr[i];
+        }
+    }
+
+  
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > smallest && arr[i] < second) {
+            second = arr[i];
+        }
+    }
+
+    if (second == INT_MAX)
+        cout << "No second smallest element.";
+    else
+        cout << "Second smallest element is: " << second;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+8 3 1 6 2<br>
+Second smallest element is: 2<br>
+<hr>
+<br>
+    <b>QUESTION 36:-</b><br>
+   <p>Write a C++ program to find the number of even and odd integers in a given array of integers</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, evenCount = 0, oddCount = 0;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 == 0)
+            evenCount++;
+        else
+            oddCount++;
+    }
+
+    cout << "Number of even integers: " << evenCount << endl;
+    cout << "Number of odd integers: " << oddCount;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 6<br>
+Enter elements:<br>
+11 22 33 44 55 66<br>
+Number of even integers: 3<br>
+Number of odd integers: 3<br>
+<hr>
+<br>
+    <b>QUESTION 37:-</b><br>
+   <p>Write a C++ program to get the difference between the largest and smallest values in an array of integers</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int max = arr[0];
+    int min = arr[0];
+
+    
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max)
+            max = arr[i];
+        if (arr[i] < min)
+            min = arr[i];
+    }
+
+    int difference = max - min;
+
+    cout << "Largest element: " << max << endl;
+    cout << "Smallest element: " << min << endl;
+    cout << "Difference: " << difference;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter number of elements: 5<br>
+Enter elements:<br>
+10 25 5 40 15<br>
+Largest element: 40<br>
+Smallest element: 5<br>
+Difference: 35<br>
+<hr>
+<b>QUESTION 38:-</b><br>
+<p>Write a C++ program to segregate all 0s on left side and all 1s on right side of a given array of 0s and 1s</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements (only 0s and 1s):\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int left = 0, right = n - 1;
+
+  
+    while (left < right) {
+        while (arr[left] == 0 && left < right)
+            left++;
+
+        while (arr[right] == 1 && left < right)
+            right--;
+
+        if (left < right) {
+            
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
+
+    cout << "Array after segregation:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 6<br>
+Enter elements (only 0s and 1s):<br>
+1 0 1 0 1 0<br>
+Array after segregation:<br>
+0 0 0 1 1 1<br>
+<hr>
+<b>QUESTION 39:-</b><br>
+<p>
+  Write a C++ program to cyclically rotate a given array clockwise by one
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    int last = arr[n - 1];
+
+
+    for (int i = n - 1; i > 0; i--) {
+        arr[i] = arr[i - 1];
+    }
+
+  
+    arr[0] = last;
+
+    cout << "Array after cyclic rotation:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+1 2 3 4 5<br>
+Array after cyclic rotation:<br>
+5 1 2 3 4<br>
+<hr>
+<b>QUESTION 40:-</b><br>
+<p>
+ Write a C++ program to print all unique element in an array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Unique elements are:\n";
+
+    for (int i = 0; i < n; i++) {
+        int count = 0;
+
+        for (int j = 0; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                count++;
+            }
+        }
+
+        if (count == 1) {
+            cout << arr[i] << " ";
+        }
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter number of elements: 6<br>
+Enter elements:<br>
+1 2 2 3 4 3<br>
+Unique elements are:<br>
+1 4<br>
+<hr>
+<b>QUESTION 41:-</b><br>
+<p>
+  Write a C++ Program to Sort the Array in an Ascending Order
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // Swap
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Array in ascending order:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+9 3 7 1 5<br>
+Array in ascending order:<br>
+1 3 5 7 9<br>
+<hr>
+<b>QUESTION 42:-</b><br>
+<p>
+  Write a C++ Program to Sort the Array in an Descending Order
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+  
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Array in descending order:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+9 3 7 1 5<br>
+Array in descending order:<br>
+9 7 5 3 1<br>
+<hr>
+<b>QUESTION 43:-</b><br>
+<p>
+  Write a C++ Program to Search Key Elements in an Array
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n, key;
+    bool found = false;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter key element to search: ";
+    cin >> key;
+
+  
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == key) {
+            cout << "Element found at index: " << i;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout << "Element not found in the array.";
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number of elements: 5<br>
+Enter elements:<br>
+10 20 30 40 50<br>
+Enter key element to search: 40<br>
+Element found at index: 3<br>
+<hr>
+  </body>
+</html>

@@ -1,0 +1,478 @@
+<html>
+  <head>
+    DATA CONVERSION PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>C++ Program to convert String to int
+</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    string str = "4321";
+    int num = 0;
+
+    for (int i = 0; i < str.length(); i++) {
+        num = num * 10 + (str[i] - '0');
+    }
+
+    cout << "Integer value: " << num << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+   Integer value: 4321<br>
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>C++ Program to convert int to String
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int num = 4321;
+    string str = "";
+
+    while (num > 0) {
+        int digit = num % 10;
+        str = char(digit + '0') + str; // add digit at beginning
+        num = num / 10;
+    }
+
+    cout << "String value: " << str << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+String value: 4321<br>
+<hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  C++ Program to convert String to long
+</p><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    string str = "123456789";
+    long num = 0;
+
+    for (int i = 0; i < str.length(); i++) {
+        num = num * 10 + (str[i] - '0');
+    }
+
+    cout << "Long value: " << num << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Long value: 123456789<br>
+<hr>
+<b>QUESTION 4:-</b><br>
+<p>
+  C++ Program to convert long to String
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    long num = 123456789;
+    string str = "";
+
+    while (num > 0) {
+        int digit = num % 10;
+        str = char(digit + '0') + str; // add digit at beginning
+        num = num / 10;
+    }
+
+    cout << "String value: " << str << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+String value: 123456789<br>
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+ C++ Program to convert String to float
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    string str = "123.45";
+    float num = 0.0;
+    float decimalPlace = 1.0;
+    bool isDecimal = false;
+
+    for (int i = 0; i < str.length(); i++) {
+        if (str[i] == '.') {
+            isDecimal = true;
+            continue;
+        }
+
+        if (!isDecimal) {
+            num = num * 10 + (str[i] - '0');
+        } else {
+            decimalPlace /= 10;
+            num += (str[i] - '0') * decimalPlace;
+        }
+    }
+
+    cout << "Float value: " << num << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Float value: 123.45<br>
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+C++ Program to convert float to String
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    float num = 12.34;
+    string str = to_string(num);
+
+    cout << "String value: " << str << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+String value: 12.34<br>
+<hr>
+<b>QUESTION 7:-</b><br>
+<p>
+  C++ Program to convert String to double
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    string str = "123.45";
+    double num = 0.0;
+    double fraction = 0.0;
+    double divisor = 1.0;
+    bool isFraction = false;
+
+    for (int i = 0; i < str.length(); i++) {
+        if (str[i] == '.') {
+            isFraction = true;
+            continue;
+        }
+
+        if (!isFraction) {
+            num = num * 10 + (str[i] - '0');
+        } else {
+            fraction = fraction * 10 + (str[i] - '0');
+            divisor *= 10;
+        }
+    }
+
+    num = num + (fraction / divisor);
+
+    cout << "Double value: " << num << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Double value:123.45<br>
+<hr>
+<b>QUESTION 8:-</b><br>
+<p>
+ C++ Program to convert double to String
+
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    double num = 123.456;
+
+    string str = to_string(num);
+
+    cout << "String value: " << str << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+String value: 123.45<br>
+<hr>
+<b>QUESTION 9:-</b><br>
+<p>
+ C++ Program to convert char to int
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    char ch;
+
+    cout << "Enter a character: ";
+    cin >> ch;
+
+  
+    if (ch >= '0' && ch <= '9') {
+        int num = ch - '0';
+        cout << "Integer value (digit): " << num << endl;
+    } else {
+        cout << "Not a digit character, cannot convert to number." << endl;
+    }
+
+  
+    int ascii = (int)ch;
+    cout << "ASCII value: " << ascii << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a character: 7<br>
+Integer value (digit): 7<br>
+ASCII value: 55<br>
+<hr>
+<b>QUESTION 10:-</b><br>
+<p>
+  C++ Program to convert int to char
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int num = 65;   
+    char ch = (char)num;
+
+    cout << "Character value: " << ch << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+character value: A<br>
+<hr>
+<b>QUESTION 11:-</b><br>
+<p>
+ C++ Program to convert Binary to Decimal
+
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < cmath >
+using namespace std;
+
+int main() {
+    int binary, decimal = 0, i = 0, remainder;
+
+    cout << "Enter a binary number: ";
+    cin >> binary;
+
+    while (binary != 0) {
+        remainder = binary % 10;
+        decimal += remainder * pow(2, i);
+        binary /= 10;
+        i++;
+    }
+
+    cout << "Decimal value: " << decimal << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a binary number: 1011<br>
+Decimal value: 11<br>
+<hr>
+<b>QUESTION 12:-</b><br>
+<p>
+  C++ Program to convert Decimal to Binary
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int num, binary = 0, place = 1, remainder;
+
+    cout << "Enter a decimal number: ";
+    cin >> num;
+
+    while (num > 0) {
+        remainder = num % 2;
+        binary += remainder * place;
+        place *= 10;
+        num /= 2;
+    }
+
+    cout << "Binary value: " << binary << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a decimal number: 10<br>
+Binary value: 1010<br>
+<hr>
+<b>QUESTION 13:-</b><br>
+<p>
+ C++ Program to convert Hex to Decimal
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream>
+#include < cmath >
+using namespace std;
+
+int main() {
+    string hex;
+    int decimal = 0, length;
+
+    cout << "Enter a hexadecimal number: ";
+    cin >> hex;
+
+    length = hex.length();
+
+    for (int i = 0; i < length; i++) {
+        char ch = hex[i];
+        int value;
+
+        if (ch >= '0' && ch <= '9')
+            value = ch - '0';
+        else if (ch >= 'A' && ch <= 'F')
+            value = ch - 'A' + 10;
+        else if (ch >= 'a' && ch <= 'f')
+            value = ch - 'a' + 10;
+
+        decimal += value * pow(16, length - i - 1);
+    }
+
+    cout << "Decimal value: " << decimal << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a hexadecimal number: 1A<br>
+Decimal value: 26<br>
+<hr>
+<b>QUESTION 14:-</b><br>
+<p>
+C++ Program to convert Decimal to Hex
+
+
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int decimal, remainder;
+    string hex = "";
+
+    cout << "Enter a decimal number: ";
+    cin >> decimal;
+
+    while (decimal > 0) {
+        remainder = decimal % 16;
+
+        if (remainder < 10)
+            hex = char(remainder + '0') + hex;
+        else
+            hex = char(remainder - 10 + 'A') + hex;
+
+        decimal = decimal / 16;
+    }
+
+    cout << "Hexadecimal value: " << hex << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a decimal number: 26<br>
+Hexadecimal value: 1A<br>
+<hr>
+<b>QUESTION 15:-</b><br>
+<p>
+ C++ Program to convert Octal to Decimal
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+#include < cmath >
+using namespace std;
+
+int main() {
+    int octal, decimal = 0, i = 0, remainder;
+
+    cout << "Enter an octal number: ";
+    cin >> octal;
+
+    while (octal != 0) {
+        remainder = octal % 10;                 
+        decimal += remainder * pow(8, i);       
+        octal /= 10;                            
+        i++;
+    }
+
+    cout << "Decimal value: " << decimal << endl;
+
+    return 0;
+} 
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter an octal number: 17<br>
+Decimal value: 15<br>
+<hr>
+<b>QUESTION 16:-</b><br>
+<p>
+  C++ Program to convert Decimal to Octal
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int decimal;
+
+    cout << "Enter a decimal number: ";
+    cin >> decimal;
+
+    cout << "Octal value: " << oct << decimal << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a decimal number: 100<br>
+Octal value: 144<br>
+<hr>
+  </body>
+</html>

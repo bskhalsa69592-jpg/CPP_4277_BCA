@@ -1,0 +1,3518 @@
+<html>
+  <head>
+    BASIC PROGRAMMING CONSTRUCTS PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>Write a C++ program to print ‘Hello World!’ on screen</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >  
+
+using namespace std;
+
+int main() {
+    cout << "Hello World!" << endl;
+    return 0; 
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Hello World!<br>
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>Write a C++ program to print the sum of two numbers</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int a, b, sum;
+    a = 5;
+    b = 7;
+    sum = a + b;
+    cout << "Sum: " << sum << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Sum: 12<br>
+<hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  Write a C++ program that takes two numbers and display the product of two numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int a, b, product;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    product = a * b;
+    cout << "Product: " << product << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter two numbers: 4 5<br>
+Product: 20<br>
+<hr>
+<b>QUESTION 4:-</b><br>
+<p>
+ Write a C++ program to print the sum, multiply, subtract, divide and remainder of two numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+
+    cout << "Sum: " << a + b << endl;
+    cout << "Multiplication: " << a * b << endl;
+    cout << "Subtraction: " << a - b << endl;
+    if(b != 0) {
+        cout << "Division: " << a / b << endl;
+        cout << "Remainder: " << a % b << endl;
+    } else {
+        cout << "Division and remainder by zero not allowed." << endl;
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter two numbers: 10 3<br>
+Sum: 13<br>
+Multiplication: 30<br>
+Subtraction: 7<br>
+Division: 3<br>
+Remainder: 1<br>
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+  Write a C++ program that takes five numbers as input to calculate and print the average of the numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n1, n2, n3, n4, n5;
+    cout << "Enter five numbers: ";
+    cin >> n1 >> n2 >> n3 >> n4 >> n5;
+
+    double average = (n1 + n2 + n3 + n4 + n5) / 5.0;
+    cout << "Average: " << average << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter five numbers: 10 20 30 40 50<br>
+Average: 30<br>
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+ Write a C++ program to swap two variables
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int a, b, temp;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    cout << "After swapping, a = " << a << ", b = " << b << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter two numbers: 5 10<br>
+After swapping, a = 10, b = 5<br>
+<hr>
+<b>QUESTION 7:-</b><br>
+<p>
+Write a C++ program to convert a decimal number to binary numbers</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter a decimal number: ";
+    cin >> n;
+
+    int binary[32], i = 0;
+    while(n > 0) {
+        binary[i] = n % 2;
+        n = n / 2;
+        i++;
+    }
+
+    cout << "Binary: ";
+    for(int j = i - 1; j >= 0; j--) {
+        cout << binary[j];
+    }
+    cout << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a decimal number: 13<br>
+Binary: 1101<br>
+<hr>
+<b>QUESTION 8:-</b><br>
+<p>
+ Write a C++ program to convert a binary number to decimal number
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    string binary;
+    cout << "Enter a binary number: ";
+    cin >> binary;
+
+    int decimal = stoi(binary, nullptr, 2);
+    cout << "Decimal: " << decimal << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a binary number: 1101<br>
+Decimal: 13<br>
+<hr>
+<br>
+    <b>QUESTION 9:-</b><br>
+   <p>Write a C++ program to check whether C++ is installed on your computer or not</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    cout << "C++ is installed and working on this computer!" << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    C++ is installed and working on this computer!
+<hr>
+<br>
+    <b>QUESTION 10:-</b><br>
+   <p>Write a C++ program and compute the sum of the digits of an integer</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+    cout << "Enter an integer: ";
+    cin >> n;
+
+    while(n != 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+
+    cout << "Sum of digits: " << sum << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter an integer: 1234<br>
+Sum of digits: 10<br>
+<hr>
+<br>
+    <b>QUESTION 11:-</b><br>
+   <p>Write a C++ program to compare two numbers</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+
+    if(a > b)
+        cout << a << " is greater than " << b << endl;
+    else if(b > a)
+        cout << b << " is greater than " << a << endl;
+    else
+        cout << "Both numbers are equal." << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter two numbers: 10 20<br>
+20 is greater than 10<br>
+<hr>
+<br>
+    <b>QUESTION 12:-</b><br>
+   <p>Write a C++ program to count the letters, spaces, numbers and other characters of an input string</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    int letters = 0, spaces = 0, digits = 0, others = 0;
+
+    for(char ch : str) {
+        if((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))
+            letters++;
+        else if(ch >= '0' && ch <= '9')
+            digits++;
+        else if(ch == ' ')
+            spaces++;
+        else
+            others++;
+    }
+
+    cout << "Letters: " << letters << endl;
+    cout << "Digits: " << digits << endl;
+    cout << "Spaces: " << spaces << endl;
+    cout << "Other characters: " << others << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a string: Hello World 123!<br>
+Letters: 10<br>
+Digits: 3<br>
+Spaces: 2<br>
+Other characters: 1<br>
+<hr>
+  <br>
+    <b>QUESTION 13:-</b><br>
+   <p>Write a C++ program to print the ascii value of a given character</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter a character: ";
+    cin >> ch;
+
+    cout << "ASCII value of " << ch << " is " << int(ch) << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a character: A<br>
+ASCII value of A is 65<br>
+<hr>
+<b>QUESTION 14:-</b><br>
+<p>Write a C++ program that accepts an integer (n) and computes the value of n+nn+nnn</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter an integer: ";
+    cin >> n;
+
+    int nn = n * 10 + n;
+    int nnn = n * 100 + nn;
+
+    int result = n + nn + nnn;
+    cout << "Result: " << result << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter an integer: 5<br>
+Result: 5 + 55 + 555 = 615<br>
+<hr>
+<b>QUESTION 15:-</b><br>
+<p>
+ Write a C++ program to display the system time
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < ctime >
+using namespace std;
+
+int main() {
+    time_t now = time(0);
+    char* dt = ctime(&now);
+
+    cout << "Current system time: " << dt << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Current system time: Sat Apr 5 14:23:15 2026<br>
+<hr>
+<b>QUESTION 16:-</b><br>
+<p>
+ Write a C++ program to print the odd numbers from 1 to 20
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    for(int i = 1; i <= 20; i += 2) {
+        cout << i << " ";
+    }
+    cout << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+1 3 5 7 9 11 13 15 17 19<br>
+<hr>
+<b>QUESTION 17:-</b><br>
+<p>
+ Write a C++ program to print the even numbers from 1 to 20
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    for(int i = 2; i <= 20; i += 2) {
+        cout << i << " ";
+    }
+    cout << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+2 4 6 8 10 12 14 16 18 20<br>
+<hr>
+<b>QUESTION 18:-</b><br>
+<p>
+  Write a C++ program to convert a string to an integer
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a number as string: ";
+    cin >> str;
+
+    int num = stoi(str);
+    cout << "Integer: " << num << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a number as string: 1234<br>
+Integer: 1234<br>
+<hr>
+<b>QUESTION 19:-</b><br>
+<p>
+Write a C++ program to convert seconds to hour, minute and seconds</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int totalSeconds;
+    cout << "Enter seconds: ";
+    cin >> totalSeconds;
+
+    int hours = totalSeconds / 3600;
+    int minutes = (totalSeconds % 3600) / 60;
+    int seconds = totalSeconds % 60;
+
+    cout << hours << " hour(s), " << minutes << " minute(s), " << seconds << " second(s)" << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter seconds: 3672<br>
+1 hour(s), 1 minute(s), 12 second(s)<br>
+<hr>
+<b>QUESTION 20:-</b><br>
+<p>
+  Write a C++ program to compute the sum of the first 100 prime numbers
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+bool isPrime(int n) {
+    if(n <= 1) return false;
+    for(int i = 2; i*i <= n; i++) {
+        if(n % i == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    int count = 0, num = 2;
+    long long sum = 0;
+
+    while(count < 100) {
+        if(isPrime(num)) {
+            sum += num;
+            count++;
+        }
+        num++;
+    }
+
+    cout << "Sum of first 100 prime numbers: " << sum << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Sum of first 100 prime numbers: 24133<br>
+<hr>
+<br>
+    <b>QUESTION 21:-</b><br>
+   <p>Write a C++ program to compute the square root of an given integer</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+#include < cmath >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter an integer: ";
+    cin >> n;
+
+    double result = sqrt(n);
+    cout << "Square root of " << n << " is " << result << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter an integer: 25<br>
+Square root of 25 is 5<br>
+<hr>
+<br>
+    <b>QUESTION 22:-</b><br>
+   <p>Write a C++ program to check if a positive number is a palindrome or not</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, original, reversed = 0, digit;
+    cout << "Enter a positive number: ";
+    cin >> n;
+
+    original = n;
+
+    while(n > 0) {
+        digit = n % 10;
+        reversed = reversed * 10 + digit;
+        n /= 10;
+    }
+
+    if(original == reversed)
+        cout << original << " is a palindrome." << endl;
+    else
+        cout << original << " is not a palindrome." << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a positive number: 121<br>
+121 is a palindrome.<br>
+<hr>
+<br>
+    <b>QUESTION 23:-</b><br>
+   <p>Write a C++ program to add two numbers without using any arithmetic operators</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+
+    while(b != 0) {
+        int carry = a & b;    // AND gives the carry
+        a = a ^ b;            // XOR gives the sum without carry
+        b = carry << 1;       // Shift carry by 1 to add in next iteration
+    }
+
+    cout << "Sum: " << a << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter two numbers: 7 5<br>
+Sum: 12<br>
+<hr>
+<br>
+    <b>QUESTION 24:-</b><br>
+   <p>Write a C++ program to add all the digits of a given positive integer</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+    cout << "Enter a positive integer: ";
+    cin >> n;
+
+    while(n > 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+
+    cout << "Sum of digits: " << sum << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a positive integer: 1234<br>
+Sum of digits: 10<br>
+<hr>
+  <br>
+    <b>QUESTION 25:-</b><br>
+   <p>C++ program to find area of circle</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double radius, area;
+    double pi = 3.14159;
+
+    cout << "Enter the radius of the circle: ";
+    cin >> radius;
+
+    area = pi * radius * radius;
+
+    cout << "Area of the circle: " << area << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter the radius of the circle: 5<br>
+Area of the circle: 78.5397<br>
+<hr>
+<b>QUESTION 26:-</b><br>
+<p>C++ Program to find area of rectangle</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    double length, width, area;
+
+    cout << "Enter length and width of the rectangle: ";
+    cin >> length >> width;
+
+    area = length * width;
+
+    cout << "Area of the rectangle: " << area << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+
+<hr>Enter length and width of the rectangle: 5 3<br>
+Area of the rectangle: 15<br>
+<b>QUESTION 27:-</b><br>
+<p>
+  C++ Program to find area of triangle
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double base, height, area;
+
+    cout << "Enter base and height of the triangle: ";
+    cin >> base >> height;
+
+    area = 0.5 * base * height;
+
+    cout << "Area of the triangle: " << area << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter base and height of the triangle: 5 4<br>
+Area of the triangle: 10<br>
+<hr>
+<b>QUESTION 28:-</b><br>
+<p>
+ C++ Program to find area of equilateral triangle
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    double side, area;
+
+    cout << "Enter the side of the equilateral triangle: ";
+    cin >> side;
+
+    area = (1.732 / 4) * side * side;
+
+    cout << "Area of the equilateral triangle: " << area << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter the side of the equilateral triangle: 6<br>
+Area of the equilateral triangle: 15.588<br>
+<hr>
+<b>QUESTION 29:-</b><br>
+<p>
+ C++ Program to find area of rhombus
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double d1, d2, area;
+
+    cout << "Enter the lengths of the two diagonals of the rhombus: ";
+    cin >> d1 >> d2;
+
+    area = (d1 * d2) / 2;
+
+    cout << "Area of the rhombus: " << area << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the lengths of the two diagonals of the rhombus: 8 6<br>
+Area of the rhombus: 24<br>
+<hr>
+<b>QUESTION 30:-</b><br>
+<p>
+ C++ Program to find area of parallelogram
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double base, height, area;
+
+    cout << "Enter base and height of the parallelogram: ";
+    cin >> base >> height;
+
+    area = base * height;
+
+    cout << "Area of the parallelogram: " << area << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter base and height of the parallelogram: 8 5<br>
+Area of the parallelogram: 40<br>
+<hr>
+<b>QUESTION 31:-</b><br>
+<p>
+ C++ Program to find area of Prism
+Start Solving
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double length, width, height, volume;
+
+    cout << "Enter length, width and height of the prism: ";
+    cin >> length >> width >> height;
+
+    volume = length * width * height;
+
+    cout << "Volume of the prism: " << volume << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter length, width and height of the prism: 5 4 3<br>
+Volume of the prism: 60<br>
+<hr>
+<b>QUESTION 32:-</b><br>
+<p>
+  C++ Program to find volume of sphere
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double radius, volume;
+    const double pi = 3.14159;
+
+    cout << "Enter the radius of the sphere: ";
+    cin >> radius;
+
+    volume = (4.0 / 3) * pi * radius * radius * radius;
+
+    cout << "Volume of the sphere: " << volume << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter the radius of the sphere: 3<br>
+Volume of the sphere: 113.097<br>
+<hr>
+<br>
+    <b>QUESTION 33:-</b><br>
+   <p>C++ Program to find volume of cylinder</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double radius, height, volume;
+    const double pi = 3.14159;
+
+    cout << "Enter radius and height of the cylinder: ";
+    cin >> radius >> height;
+
+    volume = pi * radius * radius * height;
+
+    cout << "Volume of the cylinder: " << volume << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter radius and height of the cylinder: 3 5<br>
+Volume of the cylinder: 141.372<br>
+<hr>
+<br>
+    <b>QUESTION 34:-</b><br>
+   <p>C++ Program to find volume of cuboid</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double length, width, height, volume;
+
+    cout << "Enter length, width and height of the cuboid: ";
+    cin >> length >> width >> height;
+
+    volume = length * width * height;
+
+    cout << "Volume of the cuboid: " << volume << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter length, width and height of the cuboid: 5 4 3<br>
+Volume of the cuboid: 60<br>
+<hr>
+<br>
+    <b>QUESTION 35:-</b><br>
+   <p>C++ Program to find volume of cone</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double radius, height, volume;
+    const double pi = 3.14159;
+
+    cout << "Enter radius and height of the cone: ";
+    cin >> radius >> height;
+
+    volume = (1.0 / 3) * pi * radius * radius * height;
+
+    cout << "Volume of the cone: " << volume << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter radius and height of the cone: 3 5<br>
+Volume of the cone: 47.1239<br>
+<hr>
+<br>
+    <b>QUESTION 36:-</b><br>
+   <p>C++ program to find surface area of cuboid</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double length, width, height, surfaceArea;
+
+    cout << "Enter length, width, and height of the cuboid: ";
+    cin >> length >> width >> height;
+
+    surfaceArea = 2 * (length * width + length * height + width * height);
+
+    cout << "Surface area of the cuboid: " << surfaceArea << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter length, width, and height of the cuboid: 5 4 3<br>
+Surface area of the cuboid: 94<br>
+<hr>
+<br>
+    <b>QUESTION 37:-</b><br>
+   <p>C++ program to find surface area of cylinder</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double radius, height, surfaceArea;
+    const double pi = 3.14159;
+
+    cout << "Enter radius and height of the cylinder: ";
+    cin >> radius >> height;
+
+    surfaceArea = 2 * pi * radius * (radius + height);
+
+    cout << "Surface area of the cylinder: " << surfaceArea << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter radius and height of the cylinder: 3 5<br>
+Surface area of the cylinder: 150.796<br>
+<hr>
+<b>QUESTION 38:-</b><br>
+<p>C++ program to find surface area of cube</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    double side, surfaceArea;
+
+    cout << "Enter the side of the cube: ";
+    cin >> side;
+
+    surfaceArea = 6 * side * side;
+
+    cout << "Surface area of the cube: " << surfaceArea << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter the side of the cube: 4<br>
+Surface area of the cube: 96<br>
+<hr>
+<b>QUESTION 39:-</b><br>
+<p>
+ C++ program to calculate average marks
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter the number of subjects: ";
+    cin >> n;
+
+    double marks, sum = 0;
+
+    for(int i = 1; i <= n; i++) {
+        cout << "Enter marks for subject " << i << ": ";
+        cin >> marks;
+        sum += marks;
+    }
+
+    double average = sum / n;
+    cout << "Average marks: " << average << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter the number of subjects: 5<br>
+Enter marks for subject 1: 80<br>
+Enter marks for subject 2: 75<br>
+Enter marks for subject 3: 90<br>
+Enter marks for subject 4: 85<br>
+Enter marks for subject 5: 70<br>
+Average marks: 80<br>
+<hr>
+<b>QUESTION 40:-</b><br>
+<p>
+C++ program to check vowel or consonant
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter a character: ";
+    cin >> ch;
+
+    if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+       ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
+        cout << ch << " is a vowel." << endl;
+    } else {
+        cout << ch << " is a consonant." << endl;
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter a character: e<br>
+e is a vowel<br>
+<hr>
+<b>QUESTION 41:-</b><br>
+<p>
+ C++ program to sum of N numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter how many numbers you want to sum: ";
+    cin >> n;
+
+    double number, sum = 0;
+
+    for(int i = 1; i <= n; i++) {
+        cout << "Enter number " << i << ": ";
+        cin >> number;
+        sum += number;
+    }
+
+    cout << "Sum of " << n << " numbers: " << sum << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter how many numbers you want to sum: 4<br>
+Enter number 1: 10<br>
+Enter number 2: 20<br>
+Enter number 3: 30<br>
+Enter number 4: 40<br>
+Sum of 4 numbers: 100<br>
+<hr>
+<b>QUESTION 42:-</b><br>
+<p>C++ program to find factorial of any number
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    long factorial = 1;
+
+    cout << "Enter a positive integer: ";
+    cin >> n;
+
+    for(int i = 1; i <= n; i++) {
+        factorial *= i;
+    }
+
+    cout << "Factorial of " << n << " is " << factorial << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a positive integer: 5<br>
+Factorial of 5 is 120<br>
+<hr>
+<b>QUESTION 43:-</b><br>
+<p>
+  C++ Program to calculate electricity bill
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double units, bill = 0;
+    cout << "Enter the number of units consumed: ";
+    cin >> units;
+
+    if(units <= 100)
+        bill = units * 5;
+    else if(units <= 200)
+        bill = 100 * 5 + (units - 100) * 7;
+    else
+        bill = 100 * 5 + 100 * 7 + (units - 200) * 10;
+
+    cout << "Electricity bill: ₹" << bill << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the number of units consumed: 250<br>
+Electricity bill: ₹1850<br>
+<hr>
+<b>QUESTION 44:-</b><br>
+<p>
+ C++ Program To Calculate CGPA Percentage
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    double gradePoints, sum = 0;
+
+    cout << "Enter the number of subjects: ";
+    cin >> n;
+
+    for(int i = 1; i <= n; i++) {
+        cout << "Enter grade points for subject " << i << ": ";
+        cin >> gradePoints;
+        sum += gradePoints;
+    }
+
+    double cgpa = sum / n;
+    double percentage = cgpa * 9.5;
+
+    cout << "CGPA: " << cgpa << endl;
+    cout << "Percentage: " << percentage << "%" << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the number of subjects: 5<br>
+Enter grade points for subject 1: 8<br>
+Enter grade points for subject 2: 9<br>
+Enter grade points for subject 3: 7.5<br>
+Enter grade points for subject 4: 8.5<br>
+Enter grade points for subject 5: 9<br>
+CGPA: 8.4<br>
+Percentage: 79.8%<br>
+<hr>
+<b>QUESTION 45:-</b><br>
+<p>
+ C++ Program to calculate compound interest
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double P, R, T, amount, CI;
+    cout << "Enter principal amount: ";
+    cin >> P;
+    cout << "Enter annual interest rate (%): ";
+    cin >> R;
+    cout << "Enter time in years: ";
+    cin >> T;
+
+    amount = P;
+    for(int i = 1; i <= T; i++) {
+        amount = amount + (amount * R / 100);
+    }
+
+    CI = amount - P;
+
+    cout << "Compound Interest: " << CI << endl;
+    cout << "Total Amount: " << amount << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter principal amount: 10000<br>
+Enter annual interest rate (%): 5<br>
+Enter time in years: 2<br>
+Compound Interest: 1025<br>
+Total Amount: 11025<br>
+<hr>
+<b>QUESTION 46:-</b><br>
+<p>
+C++ Program To Calculate Batting Average</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double totalRuns;
+    int timesOut;
+
+    cout << "Enter total runs scored: ";
+    cin >> totalRuns;
+    cout << "Enter number of times out: ";
+    cin >> timesOut;
+
+    if(timesOut == 0) {
+        cout << "Batting average cannot be calculated (not out yet)." << endl;
+    } else {
+        double average = totalRuns / timesOut;
+        cout << "Batting Average: " << average << endl;
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter total runs scored: 450<br>
+Enter number of times out: 10<br>
+Batting Average: 45<br>
+<hr>
+<b>QUESTION 47:-</b><br>
+<p>
+ C++ Program to Calculate Commission Percentage
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double salesAmount, commissionRate, commission;
+
+    cout << "Enter total sales amount: ";
+    cin >> salesAmount;
+    cout << "Enter commission rate (%): ";
+    cin >> commissionRate;
+
+    commission = salesAmount * commissionRate / 100;
+
+    cout << "Commission: " << commission << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter total sales amount: 50000<br>
+Enter commission rate (%): 5<br>
+Commission: 2500<br>
+<hr>
+<b>QUESTION 48:-</b><br>
+<p>
+ C++ Program To Find Distance Between Two Points
+
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+double manualSqrt(double n) {
+    double guess = n / 2.0;
+    double epsilon = 0.00001;
+    while((guess * guess - n > epsilon) || (n - guess * guess > epsilon)) {
+        guess = (guess + n / guess) / 2.0;
+    }
+    return guess;
+}
+
+int main() {
+    double x1, y1, x2, y2, dx, dy, distanceSquared, distance;
+
+    cout << "Enter x and y coordinates of first point: ";
+    cin >> x1 >> y1;
+    cout << "Enter x and y coordinates of second point: ";
+    cin >> x2 >> y2;
+
+    dx = x2 - x1;
+    dy = y2 - y1;
+    distanceSquared = dx*dx + dy*dy;
+
+    distance = manualSqrt(distanceSquared);
+
+    cout << "Distance between points: " << distance << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter x and y coordinates of first point: 2 3<br>
+Enter x and y coordinates of second point: 5 7<br>
+Distance between points: 5<br>
+<hr>
+<b>QUESTION 49:-</b><br>
+<p>
+C++ Program To Calculate Power Of Number
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double base, result = 1;
+    int exponent;
+
+    cout << "Enter the base: ";
+    cin >> base;
+    cout << "Enter the exponent: ";
+    cin >> exponent;
+
+    if(exponent >= 0) {
+        for(int i = 1; i <= exponent; i++) {
+            result *= base;
+        }
+    } else {
+        for(int i = 1; i <= -exponent; i++) {
+            result *= base;
+        }
+        result = 1 / result;
+    }
+
+    cout << base << " raised to the power " << exponent << " is " << result << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the base: 2<br>
+Enter the exponent: 3<br>
+2 raised to the power 3 is 8<br>
+<hr>
+<b>QUESTION 50:-</b><br>
+<p>
+  Write a C++ program to take three numbers from the user and print the greatest number
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <iostream>
+using namespace std;
+
+int main() {
+    double num1, num2, num3, greatest;
+
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    greatest = num1;
+
+    if(num2 > greatest)
+        greatest = num2;
+    if(num3 > greatest)
+        greatest = num3;
+
+    cout << "The greatest number is: " << greatest << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter three numbers: 12 25 9<br>
+The greatest number is: 25<br>
+<hr>
+<br>
+    <b>QUESTION 51:-</b><br>
+   <p>Write a C++ program to find the number of days in a month</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int month, year, days;
+
+    cout << "Enter month number (1-12): ";
+    cin >> month;
+    cout << "Enter year: ";
+    cin >> year;
+
+    if(month == 1 || month == 3 || month == 5 || month == 7 ||
+       month == 8 || month == 10 || month == 12) {
+        days = 31;
+    } else if(month == 4 || month == 6 || month == 9 || month == 11) {
+        days = 30;
+    } else if(month == 2) {
+        if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+            days = 29;
+        else
+            days = 28;
+    } else {
+        cout << "Invalid month number!" << endl;
+        return 0;
+    }
+
+    cout << "Number of days: " << days << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter month number (1-12): 2<br>
+Enter year: 2024<br>
+Number of days: 29<br>
+<hr>
+<b>QUESTION 52:-</b><br>
+<p>Write a C++ program to test a number is positive or negative</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    double num;
+
+    cout << "Enter a number: ";
+    cin >> num;
+
+    if(num > 0)
+        cout << num << " is positive." << endl;
+    else if(num < 0)
+        cout << num << " is negative." << endl;
+    else
+        cout << "The number is zero." << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a number: 15<br>
+15 is positive.<br>
+<hr>
+<b>QUESTION 53:-</b><br>
+<p>
+  Write a C++ Program to accept number of week’s day (1-7) and print name of the day
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int dayNumber;
+
+    cout << "Enter day number (1-7): ";
+    cin >> dayNumber;
+
+    if(dayNumber == 1)
+        cout << "Sunday" << endl;
+    else if(dayNumber == 2)
+        cout << "Monday" << endl;
+    else if(dayNumber == 3)
+        cout << "Tuesday" << endl;
+    else if(dayNumber == 4)
+        cout << "Wednesday" << endl;
+    else if(dayNumber == 5)
+        cout << "Thursday" << endl;
+    else if(dayNumber == 6)
+        cout << "Friday" << endl;
+    else if(dayNumber == 7)
+        cout << "Saturday" << endl;
+    else
+        cout << "Invalid input! Enter a number between 1 and 7." << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter day number (1-7): 3<br>
+Tuesday<br>
+<hr>
+<b>QUESTION 54:-</b><br>
+<p>
+ Write a C++ program that takes a year from user and print whether that year is a leap year or not
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int year;
+
+    cout << "Enter a year: ";
+    cin >> year;
+
+    if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        cout << year << " is a leap year." << endl;
+    else
+        cout << year << " is not a leap year." << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter a year: 2024<br>
+2024 is a leap year.<br>
+<hr>
+<b>QUESTION 55:-</b><br>
+<p>
+  Write a C++ program to input 5 numbers from keyboard and find their sum and average
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    double num, sum = 0;
+
+    for(int i = 1; i <= 5; i++) {
+        cout << "Enter number " << i << ": ";
+        cin >> num;
+        sum += num;
+    }
+
+    double average = sum / 5;
+
+    cout << "Sum of numbers: " << sum << endl;
+    cout << "Average of numbers: " << average << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter number 1: 10<br>
+Enter number 2: 20<br>
+Enter number 3: 30<br>
+Enter number 4: 40<br>
+Enter number 5: 50<br>
+Sum of numbers: 150<br>
+Average of numbers: 30<br>
+<hr>
+<b>QUESTION 56:-</b><br>
+<p>
+ Write a program in C++ to display the first 5 natural numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    cout << "First 5 natural numbers are: ";
+    for(int i = 1; i <= 5; i++) {
+        cout << i << " ";
+    }
+    cout << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+First 5 natural numbers are: 1 2 3 4 5<br>
+<hr>
+<b>QUESTION 57:-</b><br>
+<p>
+Write a C++ program to check vowel or consonant</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter a character: ";
+    cin >> ch;
+
+    if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+       ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
+        cout << ch << " is a vowel." << endl;
+    } else {
+        cout << ch << " is a consonant." << endl;
+    }
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a character: e<br>
+e is a vowel<br>
+<hr>
+<b>QUESTION 58:-</b><br>
+<p>
+ Write a C++ program to display the cube of the number upto given an integer
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter an integer: ";
+    cin >> n;
+
+    cout << "Number\tCube" << endl;
+    for(int i = 1; i <= n; i++) {
+        cout << i << "\t" << i*i*i << endl;
+    }
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter an integer: 5<br>
+Number  Cube<br>
+1       1<br>
+2       8<br>
+3       27<br>
+4       64<br>
+5       125<br>
+<hr>
+<br>
+    <b>QUESTION 59:-</b><br>
+   <p>Write a C++ program to display the n terms of odd natural number and their sum</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+    cout << "Enter the number of terms: ";
+    cin >> n;
+
+    cout << "Odd natural numbers: ";
+    for(int i = 1; i <= n; i++) {
+        int odd = 2 * i - 1;
+        cout << odd << " ";
+        sum += odd;
+    }
+
+    cout << "\nSum of odd natural numbers: " << sum << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter the number of terms: 5<br>
+Odd natural numbers: 1 3 5 7 9 <br>
+Sum of odd natural numbers: 25<br>
+<hr>
+<br>
+    <b>QUESTION 60:-</b><br>
+   <p>Write a C++ program to display the multiplication table of a given integer</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    cout << "Enter an integer: ";
+    cin >> num;
+
+    cout << "Multiplication table of " << num << ":\n";
+    for(int i = 1; i <= 10; i++) {
+        cout << num << " x " << i << " = " << num * i << endl;
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter an integer: 7<br>
+Multiplication table of 7:<br>
+7 x 1 = 7<br>
+7 x 2 = 14<br>
+7 x 3 = 21<br>
+7 x 4 = 28<br>
+7 x 5 = 35<br>
+7 x 6 = 42<br>
+7 x 7 = 49<br>
+7 x 8 = 56<br>
+7 x 9 = 63<br>
+7 x 10 = 70<br>
+<hr>
+<br>
+    <b>QUESTION 61:-</b><br>
+   <p>Write a C++ program that reads an integer and check whether it is negative, zero, or positive</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    cout << "Enter an integer: ";
+    cin >> num;
+
+    if(num > 0)
+        cout << num << " is positive." << endl;
+    else if(num < 0)
+        cout << num << " is negative." << endl;
+    else
+        cout << "The number is zero." << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter an integer: 10<br>
+10 is positive.<br>
+<hr>
+<br>
+    <b>QUESTION 62:-</b><br>
+   <p>Write a C++ program that reads an positive integer and count the number of digits</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    int count = 0;
+
+    cout << "Enter a positive integer: ";
+    cin >> num;
+
+    int temp = num;
+    while(temp != 0) {
+        temp = temp / 10;
+        count++;
+    }
+
+    cout << "Number of digits in " << num << " is: " << count << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a positive integer: 12345<br>
+Number of digits in 12345 is: 5<br>
+<hr>
+  <br>
+    <b>QUESTION 63:-</b><br>
+   <p>Write a C++ program that accepts three numbers and check All numbers are equal or not</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    double num1, num2, num3;
+
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    if(num1 == num2 && num2 == num3)
+        cout << "All three numbers are equal." << endl;
+    else
+        cout << "Numbers are not all equal." << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter three numbers: 5 7 5<br>
+Numbers are not all equal.<br>
+<hr>
+<b>QUESTION 64:-</b><br>
+<p>Write a C++ program that accepts three numbers from the user and check if numbers are in "increasing” or “decreasing” order.</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    double num1, num2, num3;
+
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    if(num1 < num2 && num2 < num3)
+        cout << "Numbers are in increasing order." << endl;
+    else if(num1 > num2 && num2 > num3)
+        cout << "Numbers are in decreasing order." << endl;
+    else
+        cout << "Numbers are neither strictly increasing nor decreasing." << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter three numbers: 3 7 10<br>
+Numbers are in increasing order.<br>
+<hr>
+<b>QUESTION 65:-</b><br>
+<p>
+ Write a C++ program that determines a student’s grade (81-100 : A, 61-80 : B, 41-60 : C, 0-40 : D)
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int marks;
+    cout << "Enter marks (0-100): ";
+    cin >> marks;
+
+    if(marks >= 81 && marks <= 100)
+        cout << "Grade: A" << endl;
+    else if(marks >= 61 && marks <= 80)
+        cout << "Grade: B" << endl;
+    else if(marks >= 41 && marks <= 60)
+        cout << "Grade: C" << endl;
+    else if(marks >= 0 && marks <= 40)
+        cout << "Grade: D" << endl;
+    else
+        cout << "Invalid marks!" << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter marks (0-100): 85<br>
+Grade: A<br>
+<hr>
+<b>QUESTION 66:-</b><br>
+<p>
+ Write a C++ program to create a simple calculator
+(1. ADDITION, 2. SUBTRACTION, 3. MULTIPLICATION, 4. DIVISION, 5. EXPONENTIAL, 6. PERCENTAGE, 7. EXIT)
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int choice;
+    double num1, num2, result;
+
+    do {
+        cout << "\nSimple Calculator Menu:\n";
+        cout << "1. ADDITION\n";
+        cout << "2. SUBTRACTION\n";
+        cout << "3. MULTIPLICATION\n";
+        cout << "4. DIVISION\n";
+        cout << "5. EXPONENTIAL (num1^num2)\n";
+        cout << "6. PERCENTAGE (num1% of num2)\n";
+        cout << "7. EXIT\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if(choice >= 1 && choice <= 6) {
+            cout << "Enter first number: ";
+            cin >> num1;
+            cout << "Enter second number: ";
+            cin >> num2;
+        }
+
+        switch(choice) {
+            case 1:
+                result = num1 + num2;
+                cout << "Result: " << result << endl;
+                break;
+            case 2:
+                result = num1 - num2;
+                cout << "Result: " << result << endl;
+                break;
+            case 3:
+                result = num1 * num2;
+                cout << "Result: " << result << endl;
+                break;
+            case 4:
+                if(num2 != 0)
+                    cout << "Result: " << num1 / num2 << endl;
+                else
+                    cout << "Error! Division by zero." << endl;
+                break;
+            case 5:
+                result = 1;
+                for(int i = 1; i <= (int)num2; i++) {
+                    result *= num1;
+                }
+                cout << "Result: " << result << endl;
+                break;
+            case 6:
+                result = (num1 * num2) / 100;
+                cout << "Result: " << result << endl;
+                break;
+            case 7:
+                cout << "Exiting calculator." << endl;
+                break;
+            default:
+                cout << "Invalid choice! Try again." << endl;
+        }
+    } while(choice != 7);
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Simple Calculator Menu:<br>
+1. ADDITION<br>
+2. SUBTRACTION<br>
+3. MULTIPLICATION<br>
+4. DIVISION<br>
+5. EXPONENTIAL (num1^num2)<br>
+6. PERCENTAGE (num1% of num2)<br>
+7. EXIT<br>
+Enter your choice: 5<br>
+Enter first number: 2<br>
+Enter second number: 3<br>
+Result: 8<br>
+<hr>
+<b>QUESTION 67:-</b><br>
+<p>
+ Write a C++ program to concatenate two string
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str1, str2, result;
+
+    cout << "Enter first string: ";
+    getline(cin, str1);
+    cout << "Enter second string: ";
+    getline(cin, str2);
+
+    result = str1 + str2;
+
+    cout << "Concatenated string: " << result << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter first string: Hello<br>
+Enter second string: World<br>
+Concatenated string: HelloWorld<br>
+<hr>
+<b>QUESTION 68:-</b><br>
+<p>
+  Write a C++ program to convert all characters in a string to lowercase
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] >= 'A' && str[i] <= 'Z') {
+            str[i] = str[i] + ('a' - 'A');  // Convert uppercase to lowercase
+        }
+    }
+
+    cout << "String in lowercase: " << str << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a string: HeLLo WorLD<br>
+String in lowercase: hello world<br>
+<hr>
+<b>QUESTION 69:-</b><br>
+<p>
+Write a C++ program to convert all characters in a string to uppercase</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include< string >
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] >= 'a' && str[i] <= 'z') {
+            str[i] = str[i] - ('a' - 'A');  // Convert lowercase to uppercase
+        }
+    }
+
+    cout << "String in uppercase: " << str << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a string: Hello World<br>
+String in uppercase: HELLO WORLD<br>
+<hr>
+<b>QUESTION 70:-</b><br>
+<p>
+  Write a C++ program to trim a string (remove whitespaces)
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str, trimmed = "";
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] != ' ') {
+            trimmed += str[i];
+        }
+    }
+
+    cout << "Trimmed string: " << trimmed << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a string:  H e l l o   W o r l d<br>
+Trimmed string: HelloWorld<br>
+<hr>
+<br>
+    <b>QUESTION 71:-</b><br>
+   <p>Write a C++ program to get a substring of a given string between two specified positions</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str, sub = "";
+    int start, end;
+
+    cout << "Enter a string: ";
+    getline(cin, str);
+    cout << "Enter starting position (0-based index): ";
+    cin >> start;
+    cout << "Enter ending position (0-based index): ";
+    cin >> end;
+
+    if(start >= 0 && end < str.length() && start <= end) {
+        for(int i = start; i <= end; i++) {
+            sub += str[i];
+        }
+        cout << "Substring: " << sub << endl;
+    } else {
+        cout << "Invalid positions!" << endl;
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a string: Hello World<br>
+Enter starting position (0-based index): 0<br>
+Enter ending position (0-based index): 4<br>
+Substring: Hello<br>
+<hr>
+<br>
+    <b>QUESTION 72:-</b><br>
+   <p>Write a C++ program to replace all the ‘d’ characters with ‘f’ characters</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] == 'd') {
+            str[i] = 'f';
+        }
+    }
+
+    cout << "Modified string: " << str << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a string: dad and dad<br>
+Modified string: faf anf faf<br>
+<hr>
+<br>
+    <b>QUESTION 73:-</b><br>
+   <p>Write a C++ program to get the length of a given string</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str;
+    int length = 0;
+
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    for(int i = 0; str[i] != '\0'; i++) {
+        length++;
+    }
+
+    cout << "Length of the string: " << length << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a string: Hello World<br>
+Length of the string: 11<br>
+<hr>
+<br>
+    <b>QUESTION 74:-</b><br>
+   <p>Write a C++ program to print current date and time in the specified format</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+#include < ctime >
+using namespace std;
+
+int main() {
+    time_t now = time(0);           // get current time
+    tm *ltm = localtime(&now);      // convert to local time structure
+
+    // Format: DD-MM-YYYY HH:MM:SS
+    cout << "Current Date and Time: "
+         << ltm->tm_mday << "-"          // day
+         << (ltm->tm_mon + 1) << "-"    // month (0-11, so +1)
+         << (1900 + ltm->tm_year) << " " // year
+         << ltm->tm_hour << ":"          // hour
+         << ltm->tm_min << ":"           // minute
+         << ltm->tm_sec << endl;         // second
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Current Date and Time: 5-4-2026<br> 14:35:42<br>
+<hr>
+  <br>
+    <b>QUESTION 75:-</b><br>
+   <p>Write a C++ program to get the character at the given index within the String</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str;
+    int index;
+
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    cout << "Enter the index: ";
+    cin >> index;
+
+    if(index >= 0 && index < str.length())
+        cout << "Character at index " << index << " is: " << str[index] << endl;
+    else
+        cout << "Invalid index!" << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a string: Hello World<br>
+Enter the index: 4<br>
+Character at index 4 is: o<br>
+<hr>
+<b>QUESTION 76:-</b><br>
+<p>Write a C++ program to remove a particular character from a string</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str, result = "";
+    char ch;
+
+    cout << "Enter a string: ";
+    getline(cin, str);
+    cout << "Enter the character to remove: ";
+    cin >> ch;
+
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] != ch) {
+            result += str[i];
+        }
+    }
+
+    cout << "String after removing '" << ch << "': " << result << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a string: Hello World<br>
+Enter the character to remove: l<br>
+String after removing 'l': Heo Word<br>
+<hr>
+<b>QUESTION 77:-</b><br>
+<p>
+ Write a C++ program to reverse a String
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str, reversed = "";
+    
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    for(int i = str.length() - 1; i >= 0; i--) {
+        reversed += str[i];
+    }
+
+    cout << "Reversed string: " << reversed << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a string: Hello World<br>
+Reversed string: dlroW olleH<br>
+<hr>
+<b>QUESTION 78:-</b><br>
+<p>
+ Write a C++ program to remove html tags from a string
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str, result = "";
+    cout << "Enter a string with HTML tags: ";
+    getline(cin, str);
+
+    bool insideTag = false;
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] == '<') {
+            insideTag = true;  // start of tag
+        } else if(str[i] == '>') {
+            insideTag = false; // end of tag
+        } else if(!insideTag) {
+            result += str[i];  // add only characters outside tags
+        }
+    }
+
+    cout << "String without HTML tags: " << result << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter a string with HTML tags: < h1>Hello World< /h1><br>
+String without HTML tags: Hello World<br>
+<hr>
+<b>QUESTION 79:-</b><br>
+<p>
+ Write a C++ program to count total number of lines from a string
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < string >
+using namespace std;
+
+int main() {
+    string str;
+    int lineCount = 1;  // start with 1 line by default
+
+    cout << "Enter a string (use \\n for new lines): ";
+    getline(cin, str);
+
+    for(int i = 0; i < str.length(); i++) {
+        if(str[i] == '\n') {
+            lineCount++;
+        }
+    }
+
+    cout << "Total number of lines: " << lineCount << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a string (use \n for new lines):<br> Hello World<br>
+This is line 2<br>
+This is line 3<br>
+Total number of lines: 3<br>
+<hr>
+<b>QUESTION 80:-</b><br>
+<p>
+Write a C++ Program to Accept the Marks of a Student and find Total Marks and Percentage
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter the number of subjects: ";
+    cin >> n;
+
+    double marks, total = 0;
+
+    for(int i = 1; i <= n; i++) {
+        cout << "Enter marks for subject " << i << ": ";
+        cin >> marks;
+        total += marks;
+    }
+
+    double percentage = (total / (n * 100)) * 100;  // assuming each subject is out of 100
+
+    cout << "Total Marks: " << total << endl;
+    cout << "Percentage: " << percentage << "%" << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the number of subjects: 5<br>
+Enter marks for subject 1: 80<br>
+Enter marks for subject 2: 75<br>
+Enter marks for subject 3: 90<br>
+Enter marks for subject 4: 85<br>
+Enter marks for subject 5: 70<br>
+Total Marks: 400<br>
+Percentage: 80%<br>
+<hr>
+<b>QUESTION 81:-</b><br>
+<p>
+Write a C++ program to print numbers from 1 to 10 using loop
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    for(int i = 1; i <= 10; i++) {
+        cout << i << " ";
+    }
+    cout << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+1 2 3 4 5 6 7 8 9 10<br>
+<hr>
+<b>QUESTION 82:-</b><br>
+<p>
+ Write a C++ program to calculate the sum of first 10 natural number using loop
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int sum = 0;
+
+    for(int i = 1; i <= 10; i++) {
+        sum += i;
+    }
+
+    cout << "Sum of first 10 natural numbers: " << sum << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Sum of first 10 natural numbers: 55<br>
+<hr>
+<br>
+    <b>QUESTION 83:-</b><br>
+   <p>Write a C++ program to print multiplication table of given number</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+
+    cout << "Multiplication table of " << num << ":\n";
+    for(int i = 1; i <= 10; i++) {
+        cout << num << " x " << i << " = " << num * i << endl;
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a number: 7<br>
+Multiplication table of 7:<br>
+7 x 1 = 7<br>
+7 x 2 = 14<br>
+7 x 3 = 21<br>
+7 x 4 = 28<br>
+7 x 5 = 35<br>
+7 x 6 = 42<br>
+7 x 7 = 49<br>
+7 x 8 = 56<br>
+7 x 9 = 63<br>
+7 x 10 = 70<br>
+<hr>
+<br>
+    <b>QUESTION 84:-</b><br>
+   <p>Write a C++ program to find the factorial value of any number entered through the keyboard</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    long factorial = 1;
+
+    cout << "Enter a positive integer: ";
+    cin >> num;
+
+    if(num < 0) {
+        cout << "Factorial is not defined for negative numbers." << endl;
+    } else {
+        for(int i = 1; i <= num; i++) {
+            factorial *= i;
+        }
+        cout << "Factorial of " << num << " is: " << factorial << endl;
+    }
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a positive integer: 5<br>
+Factorial of 5 is: 120<br>
+<hr>
+<br>
+    <b>QUESTION 85:-</b><br>
+   <p>Write a C++ program that prompts the user to input an integer and then outputs the number with the digits reversed order</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num, reversed = 0;
+    cout << "Enter an integer: ";
+    cin >> num;
+
+    int temp = num;
+    while(temp != 0) {
+        int digit = temp % 10;   // get last digit
+        reversed = reversed * 10 + digit; // append digit
+        temp /= 10;              // remove last digit
+    }
+
+    cout << "Reversed number: " << reversed << endl;
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter an integer: 12345<br>
+Reversed number: 54321<br>
+<hr>
+<br>
+    <b>QUESTION 86:-</b><br>
+   <p>Write a C++ program that reads a set of integers, and then prints the sum of the even and odd integers using loop</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int n, num;
+    int evenSum = 0, oddSum = 0;
+
+    cout << "Enter the number of integers: ";
+    cin >> n;
+    for(int i = 1; i <= n; i++) {
+        cout << "Enter integer " << i << ": ";
+        cin >> num;
+
+        if(num % 2 == 0)
+            evenSum += num;
+        else
+            oddSum += num;
+    }
+
+    cout << "Sum of even numbers: " << evenSum << endl;
+    cout << "Sum of odd numbers: " << oddSum << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter the number of integers: 5<br>
+Enter integer 1: 2<br>
+Enter integer 2: 3<br>
+Enter integer 3: 4<br>
+Enter integer 4: 5<br>
+Enter integer 5: 6<br>
+Sum of even numbers: 12<br>
+Sum of odd numbers: 8<br>
+<hr>
+<br>
+    <b>QUESTION 87:-</b><br>
+   <p>Write a C++ program to check whether the number is a prime number or not</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    bool isPrime = true;
+
+    cout << "Enter a positive integer: ";
+    cin >> num;
+
+    if(num <= 1) {
+        isPrime = false;
+    } else {
+        for(int i = 2; i <= num / 2; i++) {
+            if(num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+    }
+
+    if(isPrime)
+        cout << num << " is a prime number." << endl;
+    else
+        cout << num << " is not a prime number." << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a positive integer: 7<br>
+7 is a prime number.<br>
+<hr>
+<b>QUESTION 88:-</b><br>
+<p>Write a C++ program to calculate HCF of Two given numbers using loop</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+int main() {
+    int num1, num2, hcf = 1;
+    cout << "Enter two positive integers: ";
+    cin >> num1 >> num2;
+
+    int min = (num1 < num2) ? num1 : num2;
+
+    for(int i = 1; i <= min; i++) {
+        if(num1 % i == 0 && num2 % i == 0) {
+            hcf = i;
+        }
+    }
+
+    cout << "HCF of " << num1 << " and " << num2 << " is: " << hcf << endl;
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter two positive integers: 24 36<br>
+HCF of 24 and 36 is: 12<br>
+<hr>
+<b>QUESTION 89:-</b><br>
+<p>
+ Write a C++ program to enter the numbers till the user wants and at the end it should display the count of positive, negative and zeros
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int num;
+    char choice;
+    int positiveCount = 0, negativeCount = 0, zeroCount = 0;
+
+    do {
+        cout << "Enter a number: ";
+        cin >> num;
+
+        if(num > 0)
+            positiveCount++;
+        else if(num < 0)
+            negativeCount++;
+        else
+            zeroCount++;
+
+        cout << "Do you want to enter another number? (y/n): ";
+        cin >> choice;
+    } while(choice == 'y' || choice == 'Y');
+
+    cout << "Total positive numbers: " << positiveCount << endl;
+    cout << "Total negative numbers: " << negativeCount << endl;
+    cout << "Total zeros: " << zeroCount << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a number: 5<br>
+Do you want to enter another number? (y/n): y<br>
+Enter a number: -3<br>
+Do you want to enter another number? (y/n): y<br>
+Enter a number: 0<br>
+Do you want to enter another number? (y/n): n<br>
+Total positive numbers: 1<br>
+Total negative numbers: 1<br>
+Total zeros: 1<br>
+<hr>
+<b>QUESTION 90:-</b><br>
+<p>
+Write a C++ program to enter the numbers till the user wants and at the end the program should display the largest and smallest numbers entered
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+int main() {
+    int num, largest, smallest;
+    char choice;
+
+    cout << "Enter the first number: ";
+    cin >> num;
+
+    largest = num;
+    smallest = num;
+
+    do {
+        cout << "Do you want to enter another number? (y/n): ";
+        cin >> choice;
+        if(choice == 'y' || choice == 'Y') {
+            cout << "Enter a number: ";
+            cin >> num;
+
+            if(num > largest)
+                largest = num;
+            if(num < smallest)
+                smallest = num;
+        }
+    } while(choice == 'y' || choice == 'Y');
+
+    cout << "Largest number entered: " << largest << endl;
+    cout << "Smallest number entered: " << smallest << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Enter the first number: 10<br>
+Do you want to enter another number? (y/n): y<br>
+Enter a number: 5<br>
+Do you want to enter another number? (y/n): y<br>
+Enter a number: 20<br>
+Do you want to enter another number? (y/n): n<br>
+Largest number entered: 20<br>
+Smallest number entered: 5<br>
+<hr>
+<b>QUESTION 91:-</b><br>
+<p>
+ Write a C++ program to print out all Armstrong numbers between 1 to 600 using loop
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int num, originalNum, remainder, sum;
+
+    cout << "Armstrong numbers between 1 and 600 are:\n";
+
+    for(num = 1; num <= 600; num++) {
+        originalNum = num;
+        sum = 0;
+
+        while(originalNum != 0) {
+            remainder = originalNum % 10;
+            sum += remainder * remainder * remainder; // cube of digit
+            originalNum /= 10;
+        }
+
+        if(sum == num) {
+            cout << num << " ";
+        }
+    }
+
+    cout << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Armstrong numbers between 1 and 600 are:<br>
+1 2 3 4 5 6 7 8 9 153 370 371 407<br>
+<hr>
+<b>QUESTION 92:-</b><br>
+<p>Write a C++ program to count total number of notes in entered amount using loop
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int amount;
+    cout << "Enter the amount: ";
+    cin >> amount;
+
+    int denominations[] = {2000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
+    int noteCount = 0;
+
+    for(int i = 0; i < 10; i++) {
+        if(amount >= denominations[i]) {
+            int count = amount / denominations[i];
+            noteCount += count;
+            amount -= count * denominations[i];
+        }
+    }
+
+    cout << "Total number of notes: " << noteCount << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the amount: 3786<br>
+Total number of notes: 8<br>
+<hr>
+<b>QUESTION 93:-</b><br>
+<p>
+  Write a C++ program to print Fibonacci series of n terms where n is input by user using loop
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter the number of terms: ";
+    cin >> n;
+
+    int t1 = 0, t2 = 1, nextTerm;
+
+    cout << "Fibonacci Series: ";
+
+    for(int i = 1; i <= n; i++) {
+        cout << t1 << " ";
+        nextTerm = t1 + t2;
+        t1 = t2;
+        t2 = nextTerm;
+    }
+
+    cout << endl;
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the number of terms: 10<br>
+Fibonacci Series: 0 1 1 2 3 5 8 13 21 34<br>
+<hr>
+<b>QUESTION 94:-</b><br>
+<p>
+ Write a C++ program to calculate the sum of following series where n is input by user
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+    cout << "Enter the value of n: ";
+    cin >> n;
+
+    for(int i = 1; i <= n; i++) {
+        sum += i;
+    }
+
+    cout << "Sum of the series 1 + 2 + 3 + ... + " << n << " is: " << sum << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the value of n: 10<br>
+Sum of the series 1 + 2 + 3 + ... + 10 is: 55<br>
+<hr>
+<b>QUESTION 95:-</b><br>
+<p>
+Write a C++ method to compute the average of three numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to compute average of three numbers
+double computeAverage(double a, double b, double c) {
+    return (a + b + c) / 3.0;
+}
+
+int main() {
+    double num1, num2, num3;
+
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    double avg = computeAverage(num1, num2, num3);
+
+    cout << "Average of the three numbers is: " << avg << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter three numbers: 10 20 30<br>
+Average of the three numbers is: 20<br>
+<hr>
+<b>QUESTION 96:-</b><br>
+<p>
+Write a C++ method to find the smallest number among three numbers</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to find the smallest of three numbers
+int findSmallest(int a, int b, int c) {
+    int smallest = a;
+
+    if(b < smallest)
+        smallest = b;
+    if(c < smallest)
+        smallest = c;
+
+    return smallest;
+}
+
+int main() {
+    int num1, num2, num3;
+
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    int smallest = findSmallest(num1, num2, num3);
+
+    cout << "The smallest number is: " << smallest << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter three numbers: 15 7 12<br>
+The smallest number is: 7<br>
+<hr>
+<b>QUESTION 97:-</b><br>
+<p>
+ Write a C++ method to check whether an year entered by the user is a leap year or not
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to check if a year is a leap year (without using bool)
+int isLeapYear(int year) {
+    if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        return 1;  // leap year
+    else
+        return 0;  // not a leap year
+}
+
+int main() {
+    int year;
+    cout << "Enter a year: ";
+    cin >> year;
+
+    if(isLeapYear(year) == 1)
+        cout << year << " is a leap year." << endl;
+    else
+        cout << year << " is not a leap year." << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a year: 2020<br>
+2020 is a leap year.<br>
+<hr>
+<b>QUESTION 98:-</b><br>
+<p>
+ Write a C++ program to accept a float value of number and return a rounded float value
+
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    float num;
+    cout << "Enter a float number: ";
+    cin >> num;
+
+    // Manual rounding
+    float rounded;
+    if(num >= 0)
+        rounded = int(num + 0.5);
+    else
+        rounded = int(num - 0.5);
+
+    cout << "Rounded value: " << rounded << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a float number: -3.3<br>
+Rounded value: -3<br>
+<hr>
+<b>QUESTION 99:-</b><br>
+<p>
+Write a C++ method to compute the sum of the digits in an integer
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to compute sum of digits
+int sumOfDigits(int num) {
+    int sum = 0;
+    if(num < 0) num = -num; // make it positive if negative
+
+    while(num != 0) {
+        sum += num % 10; // get last digit and add
+        num /= 10;       // remove last digit
+    }
+
+    return sum;
+}
+
+int main() {
+    int number;
+    cout << "Enter an integer: ";
+    cin >> number;
+
+    int result = sumOfDigits(number);
+    cout << "Sum of digits: " << result << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter an integer: 12345<br>
+Sum of digits: 15<br>
+<hr>
+<b>QUESTION 100:-</b><br>
+<p>
+  Write a C++ method to calculate the area of a triangle
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to calculate area of a triangle
+double triangleArea(double base, double height) {
+    return 0.5 * base * height;
+}
+
+int main() {
+    double base, height;
+
+    cout << "Enter the base of the triangle: ";
+    cin >> base;
+    cout << "Enter the height of the triangle: ";
+    cin >> height;
+
+    double area = triangleArea(base, height);
+
+    cout << "Area of the triangle is: " << area << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter the base of the triangle: 10<br>
+Enter the height of the triangle: 5<br>
+Area of the triangle is: 25<br>
+<hr>
+<br>
+    <b>QUESTION 101:-</b><br>
+   <p>Write a C++ method to find the area of a pentagon</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+// Function to calculate area of a regular pentagon without cmath
+double pentagonArea(double side) {
+    return 1.72048 * side * side; // approximate constant
+}
+
+int main() {
+    double side;
+    cout << "Enter the side length of the pentagon: ";
+    cin >> side;
+
+    double area = pentagonArea(side);
+
+    cout << "Area of the pentagon is: " << area << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter the side length of the pentagon: 6<br>
+Area of the pentagon is: 61.938<br>
+<hr>
+<b>QUESTION 102:-</b><br>
+<p>Write a C++ method to find number is even number or not</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ #include < iostream >
+using namespace std;
+
+// Function to check if a number is even
+int isEven(int num) {
+    if(num % 2 == 0)
+        return 1;  // even
+    else
+        return 0;  // odd
+}
+
+int main() {
+    int number;
+    cout << "Enter an integer: ";
+    cin >> number;
+
+    if(isEven(number) == 1)
+        cout << number << " is an even number." << endl;
+    else
+        cout << number << " is not an even number." << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter an integer: 8<br>
+8 is an even number.<br>
+<hr>
+<b>QUESTION 103:-</b><br>
+<p>
+  Write a C++ method to check numbers is palindrome number or not
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to check if a number is a palindrome
+int isPalindrome(int num) {
+    int original = num;
+    int reversed = 0;
+
+    if(num < 0)
+        num = -num;  // handle negative numbers
+
+    while(num != 0) {
+        int digit = num % 10;
+        reversed = reversed * 10 + digit;
+        num /= 10;
+    }
+
+    if(reversed == original || reversed == -original)
+        return 1; // palindrome
+    else
+        return 0; // not palindrome
+}
+
+int main() {
+    int number;
+    cout << "Enter a number: ";
+    cin >> number;
+
+    if(isPalindrome(number) == 1)
+        cout << number << " is a palindrome number." << endl;
+    else
+        cout << number << " is not a palindrome number." << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a number: 121<br>
+121 is a palindrome number.<br>
+<hr>
+<b>QUESTION 104:-</b><br>
+<p>
+ Write a C++ method to displays prime numbers between 1 to 20
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+#include < iostream >
+using namespace std;
+
+
+int isPrime(int num) {
+    if(num <= 1)
+        return 0; // not prime
+    for(int i = 2; i <= num / 2; i++) {
+        if(num % i == 0)
+            return 0; // not prime
+    }
+    return 1; // prime
+}
+
+void displayPrimes() {
+    cout << "Prime numbers between 1 and 20 are: ";
+    for(int i = 1; i <= 20; i++) {
+        if(isPrime(i) == 1)
+            cout << i << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    displayPrimes();
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b>
+Prime numbers between 1 and 20 are:<br> 2 3 5 7 11 13 17 19<br>
+<hr>
+<b>QUESTION 105:-</b><br>
+<p>
+ Write a C++ method to find GCD and LCM of Two Numbers
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Function to find GCD of two numbers using loop
+int findGCD(int a, int b) {
+    int gcd = 1;
+    int min = (a < b) ? a : b;
+
+    for(int i = 1; i <= min; i++) {
+        if(a % i == 0 && b % i == 0)
+            gcd = i;
+    }
+    return gcd;
+}
+
+// Function to find LCM of two numbers using GCD
+int findLCM(int a, int b) {
+    int gcd = findGCD(a, b);
+    return (a * b) / gcd;
+}
+
+int main() {
+    int num1, num2;
+
+    cout << "Enter two positive integers: ";
+    cin >> num1 >> num2;
+
+    int gcd = findGCD(num1, num2);
+    int lcm = findLCM(num1, num2);
+
+    cout << "GCD of " << num1 << " and " << num2 << " is: " << gcd << endl;
+    cout << "LCM of " << num1 << " and " << num2 << " is: " << lcm << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter two positive integers: 12 18<br>
+GCD of 12 and 18 is: 6<br>
+LCM of 12 and 18 is: 36<br>
+<hr>
+<b>QUESTION 106:-</b><br>
+<p>
+ Write a C++ method to find factorial using recursion
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+// Recursive function to calculate factorial
+int factorial(int n) {
+    if(n <= 1)  // base case: factorial of 0 or 1 is 1
+        return 1;
+    else
+        return n * factorial(n - 1); // recursive call
+}
+
+int main() {
+    int number;
+    cout << "Enter a positive integer: ";
+    cin >> number;
+
+    if(number < 0)
+        cout << "Factorial is not defined for negative numbers." << endl;
+    else
+        cout << "Factorial of " << number << " is: " << factorial(number) << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter a positive integer: 5<br>
+Factorial of 5 is: 120<br>
+<hr>
+<b>QUESTION 107:-</b><br>
+<p>
+Write a C++ program to reverse an integer number</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+using namespace std;
+
+int main() {
+    int num, reversed = 0;
+    cout << "Enter an integer number: ";
+    cin >> num;
+
+    int original = num; // store original number
+    if(num < 0) num = -num; // handle negative numbers
+
+    while(num != 0) {
+        int digit = num % 10;      // get last digit
+        reversed = reversed * 10 + digit; // build reversed number
+        num /= 10;                 // remove last digit
+    }
+
+    if(original < 0) reversed = -reversed; // restore negative sign
+
+    cout << "Reversed number: " << reversed << endl;
+
+    return 0;
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter an integer number: 12345<br>
+Reversed number: 54321<br>
+<hr>
+<b>QUESTION 108:-</b><br>
+<p>
+ Write a C++ program to convert a binary number to decimal number
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include < iostream >
+#include < cmath >
+using namespace std;
+
+int main() {
+    long long binary;
+    int decimal = 0, i = 0, remainder;
+
+    cout << "Enter a binary number: ";
+    cin >> binary;
+
+    long long temp = binary;
+
+    while(temp != 0) {
+        remainder = temp % 10;          // get last digit
+        decimal += remainder * pow(2, i); // add to decimal value
+        temp /= 10;                     // remove last digit
+        i++;
+    }
+
+    cout << "Decimal equivalent of " << binary << " is: " << decimal << endl;
+
+    return 0;
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter a binary number: 1011<br>
+Decimal equivalent of 1011 is: 11<br>
+<hr>
+<br>
+    <b>QUESTION 109:-</b><br>
+   <p>Write a C++ program to round a float number to specified decimals</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    float num;
+    int decimals;
+    
+    cout << "Enter a float number: ";
+    cin >> num;
+    cout << "Enter number of decimal places: ";
+    cin >> decimals;
+
+    // Calculate multiplier for desired decimal places
+    float multiplier = 1;
+    for(int i = 0; i < decimals; i++)
+        multiplier *= 10;
+
+    // Round the number manually
+    float rounded;
+    if(num >= 0)
+        rounded = int(num * multiplier + 0.5) / multiplier;
+    else
+        rounded = int(num * multiplier - 0.5) / multiplier;
+
+    cout << "Rounded number: " << rounded << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a float number: 3.14159<br>
+Enter number of decimal places: 2<br>
+Rounded number: 3.14<br>
+<hr>
+<br>
+    <b>QUESTION 110:-</b><br>
+   <p>Write a C++ program to round up the result of integer division</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    int numerator, denominator;
+    cout << "Enter numerator: ";
+    cin >> numerator;
+    cout << "Enter denominator: ";
+    cin >> denominator;
+
+    if(denominator == 0) {
+        cout << "Division by zero is not allowed!" << endl;
+        return 0;
+    }
+
+    // Manual rounding up
+    int result;
+    if(numerator % denominator == 0)
+        result = numerator / denominator;  // exact division
+    else
+        result = numerator / denominator + 1;  // round up
+
+    cout << "Rounded up result: " << result << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter numerator: 10<br>
+Enter denominator: 3<br>
+Rounded up result: 4<br>
+<hr>
+<br>
+    <b>QUESTION 111:-</b><br>
+   <p>Write a C++ program to convert Roman number to an integer number</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+// Function to get integer value of a Roman numeral character
+int value(char r) {
+    if(r == 'I') return 1;
+    if(r == 'V') return 5;
+    if(r == 'X') return 10;
+    if(r == 'L') return 50;
+    if(r == 'C') return 100;
+    if(r == 'D') return 500;
+    if(r == 'M') return 1000;
+    return 0;
+}
+
+// Function to convert Roman numeral to integer
+int romanToInt(string str) {
+    int total = 0;
+    for(int i = 0; i < str.length(); i++) {
+        int s1 = value(str[i]);
+
+        if(i + 1 < str.length()) {
+            int s2 = value(str[i + 1]);
+
+            if(s1 >= s2)
+                total += s1;
+            else {
+                total += (s2 - s1);
+                i++; // skip next character
+            }
+        }
+        else
+            total += s1;
+    }
+    return total;
+}
+
+int main() {
+    string roman;
+    cout << "Enter a Roman numeral: ";
+    cin >> roman;
+
+    int result = romanToInt(roman);
+    cout << "Integer equivalent: " << result << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a Roman numeral: IX<br>
+Integer equivalent: 9<br>
+<hr>
+<br>
+    <b>QUESTION 112:-</b><br>
+   <p>Write a C++ program to convert a float value to absolute value</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+int main() {
+    float num;
+    cout << "Enter a float number: ";
+    cin >> num;
+
+    // Manual absolute value
+    if(num < 0)
+        num = -num;
+
+    cout << "Absolute value: " << num << endl;
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter a float number: -3.14<br>
+Absolute value: 3.14<br>
+<hr>
+  <br>
+    <b>QUESTION 113:-</b><br>
+   <p>Create a class entering the command line arguments from the user and show all the arguments as output.</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include < iostream >
+using namespace std;
+
+// Class to handle command line arguments
+class CommandLineArgs {
+public:
+    int argc;
+    char **argv;
+
+    // Constructor to initialize arguments
+    CommandLineArgs(int argc, char *argv[]) {
+        this->argc = argc;
+        this->argv = argv;
+    }
+
+    // Method to display all arguments
+    void displayArguments() {
+        cout << "Command line arguments are:" << endl;
+        for(int i = 0; i < argc; i++) {
+            cout << "Argument " << i << ": " << argv[i] << endl;
+        }
+    }
+};
+
+int main(int argc, char *argv[]) {
+    // Create object of the class
+    CommandLineArgs args(argc, argv);
+
+    // Display all arguments
+    args.displayArguments();
+
+    return 0;
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Command line arguments are:<br>
+Argument 0: ./program<br>
+Argument 1: Hello<br>
+Argument 2: World<br>
+Argument 3: 123<br>
+<hr>
+  </body>
+</html>

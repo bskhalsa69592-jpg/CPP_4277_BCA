@@ -1,0 +1,433 @@
+<html>
+  <head>
+    MULTI DIMENSION ARRAY PROGRAM
+  </head>
+  <body>
+    <br>
+    <b>QUESTION 1:-</b><br>
+   <p>Enter the Matrix of rows and columns entered by the user and print in matrix format</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    // md1_matrix_input.h
+#include <stdio.h>
+void main() {
+    int mat[2][2], i, j;
+    printf("Enter 4 numbers: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+    printf("Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            printf("%d\t", mat[i][j]);
+        }
+        printf("\n");
+    }
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter 4 numbers: 1 2 3 4 <br> 
+    Matrix:<br>
+1	2	<br>
+3	4	<br>
+<hr>
+<b>QUESTION 2:-</b><br>
+<p>Program to Add Two Matrices</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+ // md2_matrix_transpose.h
+#include <stdio.h>
+void main() {
+    int mat[2][2], trans[2][2], i, j;
+    printf("Enter 4 numbers for 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d",&mat[i][j]);
+            trans[j][i] = mat[i][j];
+        }
+    }
+    printf("Transpose Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            printf("%d\t", trans[i][j]);
+        }
+        printf("\n");
+    }
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter 4 numbers for 2x2 matrix: 1 2 3 4<br>
+Transpose Matrix:<br>
+1	3	<br>
+2	4	<br>
+<hr>
+<b>QUESTION 3:-</b><br>
+<p>
+  Program to Multiply Two Matrices
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  // md3_matrix_addition.h
+#include <stdio.h>
+void main() {
+    int a[2][2], b[2][2], sum[2][2], i, j;
+    printf("Enter 4 numbers for first matrix: ");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&a[i][j]);
+    printf("Enter 4 numbers for second matrix: ");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&b[i][j]);
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            sum[i][j] = a[i][j] + b[i][j];
+    printf("Sum Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++)
+            printf("%d\t", sum[i][j]);
+        printf("\n");
+    }
+}
+
+</pre>
+<b>OUTPUT:-</b><br>
+Enter 4 numbers for first matrix: 1 2 3 4<br>
+Enter 4 numbers for second matrix: 5 6 7 8<br>
+Sum Matrix:<br>
+6	8	<br>
+10	12	<br>
+<hr>
+<b>QUESTION 4:-</b><br>
+<p>
+ Program to subtract the two matrices
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+// md4_matrix_subtraction.h
+#include <stdio.h>
+void main() {
+    int a[2][2], b[2][2], sub[2][2], i, j;
+    printf("Enter 4 numbers for first matrix: ");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&a[i][j]);
+    printf("Enter 4 numbers for second matrix: ");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&b[i][j]);
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            sub[i][j] = a[i][j] - b[i][j];
+    printf("Subtraction Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++)
+            printf("%d\t", sub[i][j]);
+        printf("\n");
+    }
+</pre><br>
+<b>OUTPUT:-</b>
+Enter 4 numbers for first matrix: 8 6 4 2<br>
+Enter 4 numbers for second matrix: 1 2 3 4<br><br>
+Subtraction Matrix:<br>
+7	4	<br>
+1	-2	<br>
+<hr>
+<b>QUESTION 5:-</b><br>
+<p>
+  Program to determine whether two matrices are equal
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  // md5_matrix_multiplication.h
+#include <stdio.h>
+void main() {
+    int a[2][2], b[2][2], mul[2][2], i, j, k;
+    printf("Enter 4 numbers for first matrix: ");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&a[i][j]);
+    printf("Enter 4 numbers for second matrix: ");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&b[i][j]);
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            mul[i][j]=0;
+            for(k=0;k<2;k++)
+                mul[i][j] += a[i][k]*b[k][j];
+        }
+    }
+    printf("Multiplication Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++)
+            printf("%d\t", mul[i][j]);
+        printf("\n");
+    }
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter 4 numbers for first matrix: 1 2 3 4<br>
+Enter 4 numbers for second matrix: 5 6 7 8<br>
+<br>
+Multiplication Matrix:<br>
+19	22	<br>
+43	50	<br>
+<hr>
+<b>QUESTION 6:-</b><br>
+<p>
+  Program to display the lower triangular matrix
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <stdio.h>
+void main() {
+    int mat[2][2], i, j;
+
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    printf("Lower Triangular Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            if(i >= j)
+                printf("%d\t", mat[i][j]);
+            else
+                printf("0\t");
+        }
+        printf("\n");
+    }
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter 4 elements of 2x2 matrix: 1 2 3 4<br>
+Lower Triangular Matrix:<br>
+1	0	<br>
+3	4	<br>
+<hr>
+<b>QUESTION 7:-</b><br>
+<p>
+ Program to display the upper triangular matrix
+</p><br>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <stdio.h>
+void main() {
+    int mat[2][2], i, j;
+
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    printf("Upper Triangular Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            if(i <= j)
+                printf("%d\t", mat[i][j]);
+            else
+                printf("0\t");
+        }
+        printf("\n");
+    }
+}
+</pre><br>
+<b>OUTPUT:-</b><br>
+Enter 4 elements of 2x2 matrix: 1 2 3 4<br>
+Upper Triangular Matrix: <br>
+1	2	<br>
+0	4	<br>
+<hr>
+<b>QUESTION 8:-</b><br>
+<p>
+  Program to find the frequency of odd & even numbers in the given matrix
+</p>
+<b>ANSWER:-</b><br>
+<pre>
+  #include <stdio.h>
+void main() {
+    int mat[2][2], i, j;
+    int even = 0, odd = 0;
+
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            if(mat[i][j] % 2 == 0)
+                even++;
+            else
+                odd++;
+        }
+    }
+
+    printf("Even numbers: %d\n", even);
+    printf("Odd numbers: %d\n", odd);
+}
+</pre>
+<b>OUTPUT:-</b><br>
+Enter 4 elements of 2x2 matrix: 1 2 3 4<br>
+Even numbers: 2<br>
+Odd numbers: 2<br>
+<hr>
+<br>
+    <b>QUESTION 9:-</b><br>
+   <p>Program to find the sum of each row and each column of a matrix</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <stdio.h>
+void main() {
+    int mat[2][2], i, j;
+    int rowSum, colSum;
+
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    // Row sum
+    for(i=0;i<2;i++){
+        rowSum = 0;
+        for(j=0;j<2;j++){
+            rowSum += mat[i][j];
+        }
+        printf("Sum of row %d = %d\n", i+1, rowSum);
+    }
+
+    // Column sum
+    for(j=0;j<2;j++){
+        colSum = 0;
+        for(i=0;i<2;i++){
+            colSum += mat[i][j];
+        }
+        printf("Sum of column %d = %d\n", j+1, colSum);
+    }
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter 4 elements of 2x2 matrix: 1 2 3 4<br>
+    Sum of row 1 = 3<br>
+Sum of row 2 = 7<br>
+Sum of column 1 = 4<br>
+Sum of column 2 = 6<br>
+<hr>
+<br>
+    <b>QUESTION 10:-</b><br>
+   <p>Program to determine whether a given matrix is an identity matrix</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <stdio.h>
+void main() {
+    int mat[2][2], i, j, flag = 1;
+
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            if(i == j && mat[i][j] != 1)
+                flag = 0;
+            if(i != j && mat[i][j] != 0)
+                flag = 0;
+        }
+    }
+
+    if(flag == 1)
+        printf("Matrix is an Identity Matrix");
+    else
+        printf("Matrix is NOT an Identity Matrix");
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter 4 elements of 2x2 matrix: 1 0 0 1<br>
+    Matrix is an Identity Matrix <br>
+<hr>
+<br>
+    <b>QUESTION 11:-</b><br>
+   <p>Program to Transpose matrix</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <stdio.h>
+void main() {
+    int mat[2][2], trans[2][2], i, j;
+
+    // Input matrix
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    // Compute transpose
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            trans[j][i] = mat[i][j];
+        }
+    }
+
+    // Print transpose
+    printf("Transpose Matrix:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            printf("%d\t", trans[i][j]);
+        }
+        printf("\n");
+    }
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter 4 elements of 2x2 matrix: 1 2 3 4<br>
+    Transpose Matrix:<br>
+1	3<br>
+2	4<br>
+<hr>
+<br>
+    <b>QUESTION 12:-</b><br>
+   <p>Program to determine whether a given matrix is a sparse matrix</p><br>
+    <b>ANSWER:-</b><br>
+    <pre>
+    #include <stdio.h>
+void main() {
+    int mat[2][2], i, j, zeroCount = 0;
+
+    printf("Enter 4 elements of 2x2 matrix: ");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            scanf("%d", &mat[i][j]);
+            if(mat[i][j] == 0)
+                zeroCount++;
+        }
+    }
+
+    if(zeroCount > 2) // more than half of 4 elements
+        printf("Matrix is a Sparse Matrix");
+    else
+        printf("Matrix is NOT a Sparse Matrix");
+}
+    </pre>
+    <b>OUPUT:-</b><br>
+    Enter 4 elements of 2x2 matrix: 0 0 5 0<br>
+    Matrix is a Sparse Matrix<br>
+<hr>
+
+  </body>
+</html>
